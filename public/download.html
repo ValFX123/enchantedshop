@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your download – EnchantedShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, #0ea5e9 0, #1d2540 45%, #020617 100%),
+        linear-gradient(135deg, #020617 0%, #000 100%);
+      color: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 20px;
+      padding: 26px 22px 20px;
+      border: 1px solid rgba(56, 189, 248, 0.8);
+      box-shadow: 0 22px 50px rgba(37, 99, 235, 0.85);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #e5e7eb;
+      margin-bottom: 8px;
+    }
+
+    .emoji {
+      font-size: 42px;
+      margin-bottom: 8px;
+    }
+
+    a.btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    a.secondary {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="emoji">📥</div>
+    <h1>Your download is ready</h1>
+    <p>This is where your real file or private link goes.</p>
+    <p>You can replace the link below with your own PDF or ZIP file.</p>
+    <a class="btn" href="files/enchanted-guide.pdf" download>Download Enchanted Guide</a>
+    <br />
+    <a href="index.html" class="secondary">← Back to shop</a>
+  </main>
+</body>
+</html>

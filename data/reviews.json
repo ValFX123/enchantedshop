@@ -1,0 +1,37 @@
+[
+  {
+    "id": "rev_1764197379043_26542",
+    "name": "Valentino",
+    "role": "asd",
+    "rating": 5,
+    "text": "Very good",
+    "tag": "asd",
+    "verified": true,
+    "createdAt": "2025-11-26T22:49:39.043Z",
+    "userEmail": "omadswarte@gmail.com"
+  },
+  {
+    "id": "rev_1764549190952_70465",
+    "name": "Emir FX",
+    "role": "CEO",
+    "rating": 4,
+    "text": "I really think that it was fast",
+    "tag": "CEO",
+    "verified": false,
+    "createdAt": "2025-12-01T00:33:10.951Z",
+    "userEmail": null,
+    "avatarUrl": null
+  },
+  {
+    "id": "rev_1764609436250_55177",
+    "name": "ASd",
+    "role": "asd",
+    "rating": 4,
+    "text": "asdasd",
+    "tag": "asd",
+    "verified": false,
+    "createdAt": "2025-12-01T17:17:16.250Z",
+    "userEmail": null,
+    "avatarUrl": null
+  }
+]

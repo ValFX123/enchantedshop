@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EnchantedShop – Product</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-main: #05020c;
+      --bg-soft: #080314;
+      --bg-card: #0c071c;
+      --bg-card-soft: #120926;
+      --accent-pink: #f200ff;
+      --accent-purple: #a855f7;
+      --accent-deep: #6d28d9;
+      --accent-cyan: #22d3ee;
+      --text-main: #f9fafb;
+      --text-soft: #e5e7eb;
+      --text-muted: #9ca3af;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --radius-pill: 999px;
+      --shadow-strong: 0 30px 120px rgba(0, 0, 0, 0.95);
+      --shadow-card: 0 18px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      background: var(--bg-main);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-main);
+      border-radius: 0 0 32px 32px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: var(--shadow-strong);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-strip {
+      width: 100%;
+      background: #080314;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e0f2fe;
+      text-align: center;
+      font-size: 11px;
+      padding: 6px 8px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 4;
+    }
+    .top-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-strip span::before {
+      content: "✦";
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 4;
+      padding: 14px 30px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff 0, #f5e1ff 18%, #a855f7 45%, #4c1d95 100%);
+      padding: 2px;
+      box-shadow:
+        0 0 0 2px rgba(15, 23, 42, 0.9),
+        0 0 18px rgba(244, 114, 182, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .logo-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
+    }
+    .logo-text-main {
+      font-family: "Segoe Script", "Brush Script MT", system-ui;
+      font-size: 21px;
+      letter-spacing: 0.08em;
+    }
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    nav a {
+      color: var(--text-soft);
+      opacity: 0.85;
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+    nav a:hover {
+      color: #fff;
+      opacity: 1;
+    }
+    nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .account-pill {
+      background: #0b0218;
+      border: 1px solid #1f2933;
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .account-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background:
+        radial-gradient(circle at 30% 20%, #fff 0, #e5e7eb 18%, var(--accent-purple) 45%, #1e1b4b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: 600;
+      color: #020617;
+      flex-shrink: 0;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .account-status-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .account-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      min-width: 0;
+    }
+    .account-actions a {
+      text-decoration: none;
+      color: #c4b5fd;
+      font-size: 11px;
+      opacity: 0.95;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    .account-actions a:hover {
+      color: #e9d5ff;
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .staff-badge {
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      font-size: 9px;
+      color: #bbf7d0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 1080px) {
+      header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .header-right {
+        flex: 1;
+        justify-content: flex-end;
+      }
+      .account-pill {
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 860px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        order: 2;
+        flex-wrap: wrap;
+      }
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .account-actions {
+        align-items: flex-start;
+      }
+    }
+
+    /* MAIN WRAPPER */
+    .wrapper {
+      padding: 16px 30px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (max-width: 640px) {
+      header { padding-inline: 16px; }
+      .wrapper { padding-inline: 16px; }
+    }
+
+    .breadcrumb {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .breadcrumb a {
+      color: var(--text-soft);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .product-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .product-pill-main {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.95);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+    }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+    @media (max-width: 960px) {
+      .product-layout { grid-template-columns: 1fr; }
+    }
+
+    /* LEFT PREVIEW CARD */
+    .preview-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      min-height: 260px;
+      background:
+        radial-gradient(circle at top left, rgba(244, 114, 182, 0.16), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(55, 48, 163, 0.85), #020617);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      box-shadow: var(--shadow-card);
+      padding: 22px 260px 20px 22px;
+      display: flex;
+      align-items: flex-end;
+      isolation: isolate;
+    }
+
+    .preview-image-shell {
+      position: absolute;
+      right: 22px;
+      top: 22px;
+      bottom: 82px;
+      width: 38%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 0%, rgba(248, 250, 252, 0.35), transparent 60%);
+      opacity: 0.95;
+    }
+    .preview-image-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      filter: saturate(1.05);
+    }
+
+    .preview-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .preview-copy {
+      max-width: 60%;
+    }
+    .preview-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c7d2fe;
+      margin-bottom: 6px;
+    }
+    .preview-title {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.16;
+    }
+    .preview-sub {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-soft);
+      margin-top: 8px;
+      max-width: 32rem;
+    }
+    .preview-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .preview-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+    }
+
+    .preview-price-tag {
+      text-align: right;
+      min-width: 120px;
+      position: relative;
+      z-index: 3;
+    }
+    .preview-price-tag .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(209, 213, 219, 0.9);
+    }
+    .preview-price-tag .amount {
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .preview-price-tag .meta {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1200px) {
+      .preview-card { padding-right: 220px; }
+    }
+    @media (max-width: 1024px) {
+      .preview-card { padding-right: 200px; }
+    }
+    @media (max-width: 960px) {
+      .preview-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px 16px 16px;
+      }
+      .preview-image-shell {
+        position: static;
+        width: 100%;
+        height: 180px;
+        margin-bottom: 12px;
+        bottom: auto;
+      }
+      .preview-copy { max-width: 100%; }
+      .preview-inner {
+        align-items: flex-end;
+      }
+    }
+
+    /* RIGHT SIDE – info + payments */
+    .detail-card {
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at top left, rgba(248, 250, 252, 0.18), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(76, 29, 149, 0.7), transparent 60%),
+        #020617;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      box-shadow: var(--shadow-card);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .detail-sub {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+    .detail-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      background: rgba(22, 163, 74, 0.16);
+      color: #bbf7d0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 6px;
+      max-width: max-content;
+    }
+    .detail-price {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .detail-bullets {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-soft);
+      list-style: none;
+      padding-left: 0;
+    }
+    .detail-bullets li {
+      margin-bottom: 4px;
+    }
+    .detail-bullets li::before {
+      content: "• ";
+      color: var(--accent-purple);
+    }
+
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .section-helper {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 10px 0;
+      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.85), transparent);
+    }
+
+    .btn-stripe {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+      color: #020617;
+      box-shadow: 0 16px 36px rgba(109, 40, 217, 0.9);
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease,
+        filter 0.2s ease;
+    }
+    .btn-stripe:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 22px 46px rgba(167, 139, 250, 1);
+      filter: brightness(1.04);
+    }
+    .btn-stripe:active {
+      transform: translateY(0) scale(0.99);
+      box-shadow: 0 10px 26px rgba(79, 70, 229, 0.9);
+    }
+    .btn-stripe:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--text-soft);
+      min-height: 16px;
+      margin-top: 6px;
+    }
+
+    .crypto-box {
+      margin-top: 6px;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px dashed rgba(196, 181, 253, 0.8);
+    }
+    .crypto-address {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      word-break: break-all;
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.98);
+    }
+    .crypto-note {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .warning {
+      font-size: 11px;
+      color: #fed7aa;
+      margin-top: 6px;
+    }
+
+    .footer-note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Variants list (Nitro / Boosts) */
+    .variants-list {
+      margin-top: 6px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+    .variant-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #050311;
+      border: none;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-soft);
+    }
+    .variant-row:last-child {
+      border-bottom: none;
+    }
+    .variant-row.active {
+      background: radial-gradient(circle at top left, rgba(242, 0, 255, 0.28), #050311);
+      box-shadow: 0 0 0 1px rgba(242, 0, 255, 0.7);
+      color: #f9fafb;
+    }
+    .variant-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .variant-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+    }
+    .variant-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .variant-meta {
+      font-size: 11px;
+      color: #cbd5f5;
+      opacity: 0.9;
+    }
+    .variant-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f200ff;
+    }
+
+    .highlights {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 11px;
+    }
+    @media (max-width: 960px) {
+      .highlights { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .highlights { grid-template-columns: 1fr; }
+    }
+    .highlight-card {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 8px 10px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .highlight-icon {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+    .highlight-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .highlight-title {
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .highlight-text {
+      color: var(--text-muted);
+    }
+
+    footer {
+      position: relative;
+      z-index: 3;
+      padding: 12px 30px 16px;
+      border-top: 1px solid rgba(15, 23, 42, 0.96);
+      background: var(--bg-main);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #c4b5fd;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-strip">
+      <span>PREMIUM DIGITAL DISCORD PRODUCTS • INSTANT DELIVERY • ENCHANTEDSHOP HOLIDAY DROP</span>
+    </div>
+
+    <header>
+      <div class="header-left">
+        <div class="logo-img-wrap">
+          <img src="/assets/logo/enchanted-logo.png" alt="EnchantedShop logo" />
+        </div>
+        <div>
+          <div class="logo-text-main">EnchantedShop</div>
+          <div class="logo-sub">HOLIDAY 2025 DROP</div>
+        </div>
+      </div>
+
+      <nav id="mainNav">
+        <a href="/index.html" data-page="shop">Shop</a>
+        <a href="/reviews.html" data-page="reviews">Reviews</a>
+        <a href="/contact.html" data-page="support">Support</a>
+        <a href="/terms.html" data-page="terms">Terms</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="account-pill">
+          <div class="account-main">
+            <div class="avatar" id="accountAvatar">
+              <span class="avatar-initial">E</span>
+            </div>
+            <div id="accountStatus" class="account-status-lines">
+              Checking…
+            </div>
+          </div>
+          <div class="account-actions" id="accountActions"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <div class="breadcrumb">
+        <a href="/">Home</a> · <span id="breadcrumbCategory">Digital product</span> ·
+        <span id="breadcrumbTitle">Product</span>
+      </div>
+
+      <div class="product-header-row">
+        <div class="product-pill-main" id="productTypePill">
+          DIGITAL PRODUCT • ENCHANTED COLLECTION
+        </div>
+        <div>Live demo – instant delivery</div>
+      </div>
+
+      <section class="product-layout">
+        <section class="preview-card">
+          <div class="preview-image-shell">
+            <img id="previewImage" src="/assets/products/nitro.png" alt="Product preview" />
+          </div>
+
+          <div class="preview-inner">
+            <div class="preview-copy">
+              <div class="preview-kicker" id="previewKicker">Enchanted digital asset</div>
+              <div class="preview-title" id="previewTitle">DISCORD NITRO</div>
+              <div class="preview-sub" id="previewTagline">
+                Premium Nitro options to upgrade your Discord account.
+              </div>
+
+              <div class="preview-meta">
+                <span class="preview-pill">Instant delivery after payment</span>
+                <span class="preview-pill">Lifetime/term-based access</span>
+              </div>
+            </div>
+
+            <div class="preview-price-tag">
+              <div class="label">Current price</div>
+              <div class="amount" id="previewPriceAmount">€4.39</div>
+              <div class="meta">Digital item</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="detail-card">
+          <div>
+            <div class="detail-title" id="detailTitle">Discord Nitro</div>
+            <div class="detail-sub" id="detailSub">
+              Choose the Nitro version that fits you best.
+            </div>
+            <div class="detail-tag" id="detailTag">3 variations available</div>
+            <div class="detail-price" id="detailPrice">€4.39 EUR</div>
+          </div>
+
+          <div id="variantsWrapper" style="display:none; margin-top:10px;">
+            <p class="section-title">Choose variant</p>
+            <div id="variantsList" class="variants-list"></div>
+          </div>
+
+          <ul class="detail-bullets">
+            <li>Digital item – no physical shipping.</li>
+            <li>Instant delivery in a real shop setup.</li>
+            <li>Warranty & refund rules are explained in the Terms.</li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="section-title">Pay with card (Stripe)</p>
+            <p class="section-helper">
+              Secure card payment handled by Stripe. Orders appear in your staff dashboard.
+            </p>
+            <button id="buyButton" class="btn-stripe">
+              <span>Pay securely for this item</span>
+            </button>
+            <p id="status" class="status"></p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="section-title">Pay with PayPal</p>
+            <p class="section-helper">
+              Log in to use your <strong>PayPal Balance</strong> or linked methods.
+            </p>
+            <div id="paypal-button-container"></div>
+            <p class="warning">
+              If the payment is not clearly completed for this product or is sent incorrectly,
+              access to the product will <strong>not</strong> be given.
+            </p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="section-title">Pay with Litecoin (manual)</p>
+            <div class="crypto-box">
+              <div>Send exactly <strong>0.1 LTC</strong> (example) to:</div>
+              <div class="crypto-address">
+                LbYourLitecoinAddressGoesHere1234567890Example
+              </div>
+              <div class="crypto-note">
+                After sending, contact support with your transaction hash and which item you bought.
+                After manual verification, the download link will be provided.
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-note">
+            <span>🔐 Stripe, PayPal & LTC handle sensitive payment data.</span>
+            <span>💾 Orders are stored server-side for staff review.</span>
+          </div>
+        </aside>
+      </section>
+
+      <div class="highlights">
+        <div class="highlight-card">
+          <div class="highlight-icon">🎧</div>
+          <div class="highlight-body">
+            <div class="highlight-title">Made for creators & sellers</div>
+            <div class="highlight-text">
+              Plug these assets straight into your Discord shop, Gumroad, Sellix or custom setup.
+            </div>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🧊</div>
+          <div class="highlight-body">
+            <div class="highlight-title">Enchanted visual language</div>
+            <div class="highlight-text">
+              Dark purple nebula, neon accents and cozy touches to match your server brand.
+            </div>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">📨</div>
+          <div class="highlight-body">
+            <div class="highlight-title">Instant, automated delivery (demo)</div>
+            <div class="highlight-text">
+              In a real shop this would connect to your bot or email system to ship files right away.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div>© 2025 EnchantedShop · Demo holiday webshop</div>
+      <div class="footer-links">
+        <a href="/reviews.html">⭐ Reviews</a>
+        <a href="/contact.html">💌 Support</a>
+        <a href="/terms.html">📜 Terms</a>
+      </div>
+      <div>Discord: <strong>discord.gg/enchanted</strong></div>
+    </footer>
+  </div>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=AfjApBO24nqWLGhJc3nt7WIbmnyMc08VyUN9IHyj2U-CKbZi8Z5jyACzCu6G6eiN7OYzdPTrRaPOAZHD&currency=EUR&disable-funding=card,credit"></script>
+
+  <script>
+    // ---------- PRODUCT DATA (Matches server logic) ----------
+    const PRODUCTS = {
+      nitro: {
+        title: "Discord Nitro",
+        sub: "Premium Nitro options to upgrade your Discord account.",
+        tag: "3 variations available",
+        amount: 4.39,
+        category: "Discord Nitro",
+        variants: [
+          { id: "nitro_boost_1m", label: "Nitro Boost 1m", price: 4.39 },
+          { id: "nitro_boost_1y", label: "Nitro Boost 1 Year", price: 15.97 },
+          { id: "nitro_basic_1m", label: "Nitro Basic 1m", price: 1.35 },
+        ],
+      },
+      spotify: {
+        title: "Spotify Premium Lifetime",
+        sub: "Lifetime access to Spotify Premium on your account.",
+        tag: "Music without limits",
+        amount: 25.00,
+        category: "Music",
+      },
+      serverboost: {
+        title: "Server Boosts",
+        sub: "Boost your Discord server for 1 or 3 months.",
+        tag: "Choose your boost length",
+        amount: 4.99,
+        category: "Boosts",
+        variants: [
+          { id: "boosts_1m", label: "Server Boosts 1 Month", price: 4.99 },
+          { id: "boosts_3m", label: "Server Boosts 3 Months", price: 12.99 },
+        ],
+      },
+      netflix: {
+        title: "Netflix Lifetime",
+        sub: "Unlimited Netflix streaming with a lifetime setup.",
+        tag: "Lifetime streaming",
+        amount: 30.00,
+        category: "Streaming",
+      },
+      disney: {
+        title: "Disney+ Lifetime",
+        sub: "Lifetime access to Disney+ movies and series.",
+        tag: "Family & Marvel ready",
+        amount: 28.00,
+        category: "Streaming",
+      },
+      hbomax: {
+        title: "HBO Max Lifetime",
+        sub: "Lifetime HBO Max with premium shows and movies.",
+        tag: "Cinema level content",
+        amount: 28.00,
+        category: "Streaming",
+      },
+      prime: {
+        title: "Prime Video Lifetime",
+        sub: "Lifetime access to Prime Video content.",
+        tag: "Prime entertainment",
+        amount: 24.00,
+        category: "Streaming",
+      },
+      chatgpt: {
+        title: "ChatGPT+ FA Lifetime",
+        sub: "Full access ChatGPT+ FA with lifetime support.",
+        tag: "AI power upgrade",
+        amount: 40.00,
+        category: "AI",
+      },
+      youtube: {
+        title: "YouTube Premium Lifetime",
+        sub: "Ad-free YouTube, background play and downloads – lifetime.",
+        tag: "Watch without ads",
+        amount: 26.00,
+        category: "Streaming",
+      },
+      nordvpn: {
+        title: "NordVPN Lifetime",
+        sub: "Secure VPN protection for lifetime.",
+        tag: "Privacy & security",
+        amount: 22.00,
+        category: "VPN",
+      },
+      crunchyroll: {
+        title: "Crunchyroll Lifetime",
+        sub: "Lifetime anime streaming on Crunchyroll.",
+        tag: "Anime unlocked",
+        amount: 20.00,
+        category: "Streaming",
+      },
+      ipvanish: {
+        title: "IPVanish Lifetime",
+        sub: "Lifetime IPVanish VPN with secure browsing.",
+        tag: "Hidden & protected",
+        amount: 18.00,
+        category: "VPN",
+      },
+      fivem: {
+        title: "FiveM Ready Lifetime",
+        sub: "Lifetime FiveM-ready account setup for roleplay servers.",
+        tag: "Ready to roleplay",
+        amount: 35.00,
+        category: "Gaming",
+      },
+    };
+
+    function getProductIdFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("id") || "nitro";
+    }
+    function formatPrice(amount) {
+      const n = typeof amount === "number" ? amount : 5;
+      return "€" + n.toFixed(2).replace(".00", "");
+    }
+
+    const productId = getProductIdFromQuery();
+    const product = PRODUCTS[productId] || PRODUCTS["nitro"];
+    let selectedVariant = null;
+
+    // Fill UI with product data
+    document.getElementById("previewTitle").textContent = product.title.toUpperCase();
+    document.getElementById("previewTagline").textContent = product.sub;
+    document.getElementById("previewPriceAmount").textContent = formatPrice(product.amount);
+    document.getElementById("detailTitle").textContent = product.title;
+    document.getElementById("detailSub").textContent = product.sub;
+    document.getElementById("detailTag").textContent = product.tag;
+    document.getElementById("detailPrice").textContent = formatPrice(product.amount) + " EUR";
+
+    document.getElementById("breadcrumbTitle").textContent = product.title;
+    document.getElementById("breadcrumbCategory").textContent = product.category || "Digital product";
+
+    const typePill = document.getElementById("productTypePill");
+    typePill.textContent = (product.category || "Digital product").toUpperCase() + " • ENCHANTED COLLECTION";
+
+    // Preview image
+    const previewImageEl = document.getElementById("previewImage");
+    previewImageEl.src = `/assets/products/${productId}.png`;
+    previewImageEl.alt = product.title + " preview";
+
+    // ---- Variants (Nitro / Boosts etc.) ----
+    function setupVariants(prod) {
+      const wrapper = document.getElementById("variantsWrapper");
+      const list = document.getElementById("variantsList");
+      if (!wrapper || !list) return;
+
+      if (!prod.variants || !prod.variants.length) {
+        wrapper.style.display = "none";
+        return;
+      }
+
+      wrapper.style.display = "block";
+      list.innerHTML = "";
+
+      prod.variants.forEach((v, index) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "variant-row";
+        row.dataset.variantId = v.id;
+
+        row.innerHTML = `
+          <div class="variant-main">
+            <div class="variant-thumb" style="background-image:url('/assets/products/${productId}.png')"></div>
+            <div>
+              <div class="variant-name">${index + 1}. ${v.label}</div>
+              <div class="variant-meta">Out of stock</div>
+            </div>
+          </div>
+          <div class="variant-price">€${v.price.toFixed(2)}</div>
+        `;
+
+        row.addEventListener("click", () => {
+          selectedVariant = v;
+          document
+            .querySelectorAll(".variant-row")
+            .forEach((r) => r.classList.remove("active"));
+          row.classList.add("active");
+
+          const priceStr = "€" + v.price.toFixed(2);
+          document.getElementById("detailPrice").textContent = priceStr + " EUR";
+          document.getElementById("previewPriceAmount").textContent = priceStr;
+        });
+
+        list.appendChild(row);
+      });
+
+      const firstRow = list.querySelector(".variant-row");
+      if (firstRow) firstRow.click();
+    }
+
+    setupVariants(product);
+
+    // Stripe checkout
+    const button = document.getElementById("buyButton");
+    const statusEl = document.getElementById("status");
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      statusEl.textContent = "Creating secure checkout session…";
+
+      try {
+        const payload = selectedVariant
+          ? { productId, variantId: selectedVariant.id }
+          : { productId };
+
+        const res = await fetch("/create-checkout-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+        if (data.url) {
+          statusEl.textContent = "Redirecting to Stripe…";
+          window.location = data.url;
+        } else {
+          statusEl.textContent = "Error: Could not start checkout.";
+          button.disabled = false;
+        }
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "Unexpected error – try again.";
+        button.disabled = false;
+      }
+    });
+
+    // PayPal - CONNECTED TO SERVER & STOCK
+    if (window.paypal) {
+      paypal.Buttons({
+        style: {
+          layout: "vertical",
+          color: "gold",
+          shape: "rect",
+          label: "paypal"
+        },
+        funding: {
+           allowed: [paypal.FUNDING.PAYPAL],
+           disallowed: [paypal.FUNDING.CARD, paypal.FUNDING.CREDIT]
+        },
+        createOrder: function(data, actions) {
+          const baseAmount = product.amount || 5;
+          const finalAmount = selectedVariant ? selectedVariant.price : baseAmount;
+          const value = finalAmount.toFixed(2);
+          
+          return actions.order.create({
+            purchase_units: [{
+              amount: { currency_code: "EUR", value },
+              description: selectedVariant 
+                ? product.title + " – " + selectedVariant.label 
+                : product.title
+            }]
+          });
+        },
+
+        // 🔥 UPDATED onApprove so success.html gets correct product, amount & key
+        onApprove: function(data, actions) {
+          return actions.order.capture().then(async function(details) {
+            try {
+              const res = await fetch("/api/orders/paypal", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  id: data.orderID,                               // PayPal order id
+                  productId: productId,                           // "spotify", "nitro", ...
+                  variantId: selectedVariant ? selectedVariant.id : null
+                })
+              });
+
+              const serverData = await res.json();
+
+              if (!res.ok || !serverData.ok) {
+                console.error("PayPal server error:", serverData);
+                alert(serverData.error || "Payment captured, but we could not save your order. Please contact support.");
+                return;
+              }
+
+              // If backend sends a ready redirectUrl, use it
+              if (serverData.redirectUrl) {
+                window.location.href = serverData.redirectUrl;
+                return;
+              }
+
+              // Fallback: build success URL from response
+              const order = serverData.order || {};
+              const prodId = order.productId || productId;
+              const amountEuro = typeof order.amount === "number"
+                ? order.amount / 100
+                : (selectedVariant ? selectedVariant.price : product.amount);
+              const delivered = serverData.deliveredContent || "";
+
+              const url =
+                "/success.html"
+                + `?product=${encodeURIComponent(prodId)}`
+                + `&amount=${encodeURIComponent(amountEuro.toFixed(2))}`
+                + `&content=${encodeURIComponent(delivered)}`;
+
+              window.location.href = url;
+
+            } catch (e) {
+              console.error("Failed to log PayPal order:", e);
+              alert("Payment went through, but connection to the shop failed. Please contact support.");
+            }
+          });
+        },
+
+        onCancel: function () { 
+          console.log("User cancelled");
+        },
+        onError: function (err) {
+          console.error("PayPal error:", err);
+          alert("PayPal error – check the console for details.");
+        }
+      }).render("#paypal-button-container");
+    }
+
+    // Simple account pill + nav active state
+    async function loadMe() {
+      try {
+        const res = await fetch("/api/me");
+        if (!res.ok) return;
+        const data = await res.json();
+        const statusEl = document.getElementById("accountStatus");
+        const avatarEl = document.getElementById("accountAvatar");
+        const actionsEl = document.getElementById("accountActions");
+
+        if (!data.loggedIn) {
+          statusEl.innerHTML = "Guest<br/><span style='color: var(--text-muted);'>Login to save orders &amp; link Discord.</span>";
+          actionsEl.innerHTML = `<a href="/auth/google?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}">Login with Google</a>`;
+          return;
+        }
+
+        const user = data.user;
+        const name = user.name || "Customer";
+        const spent = (user.totalSpent || 0) / 100;
+
+        statusEl.innerHTML =
+          `<span class="name">${name}</span>` +
+          `<span style="color: var(--text-muted);">Orders: ${user.purchaseCount || 0} · Spent: €${spent.toFixed(2)}</span>`;
+
+        if (user.avatarUrl) {
+          avatarEl.innerHTML = `<img src="${user.avatarUrl}" alt="${name} avatar"/>`;
+        } else {
+          const initial = name.charAt(0).toUpperCase();
+          avatarEl.textContent = initial;
+        }
+
+        let extra = "";
+        if (user.isStaff) {
+          extra += `<span class="staff-badge">Staff</span>`;
+        }
+        actionsEl.innerHTML =
+          `<a href="/account.html">Account</a>` +
+          `<a href="/logout">Logout</a>` +
+          extra;
+      } catch (err) {
+        console.error("Failed to load /api/me", err);
+      }
+    }
+
+    function markNavActive() {
+      const nav = document.getElementById("mainNav");
+      const links = nav.querySelectorAll("a");
+      links.forEach(link => {
+        if (link.getAttribute("data-page") === "shop") {
+          link.classList.add("active"); // product page belongs to Shop
+        }
+      });
+    }
+
+    loadMe();
+    markNavActive();
+  </script>
+</body>
+</html>

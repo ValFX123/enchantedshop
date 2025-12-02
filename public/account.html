@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EnchantedShop – Account</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ============ RESET ============ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ============ ROOT (same palette as reviews/contact) ============ */
+    :root{
+      --bg:#05020c;
+      --card:#0b0719;
+      --border:#1f2933;
+      --accent:#a855f7;
+      --accent2:#22d3ee;
+      --soft:#9ca3af;
+      --text:#f9fafb;
+      --pill:999px;
+      --radius:18px;
+
+      --accent-green:#22c55e;
+      --accent-yellow:#facc15;
+      --danger:#f97373;
+    }
+
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+    }
+
+    .page{
+      width:100%;
+      max-width:1440px;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* ============ TOP STRIP ============ */
+    .top-strip{
+      background:#0b0218;
+      border-bottom:1px solid #222;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      text-align:center;
+      padding:7px;
+      opacity:.9;
+    }
+
+    /* ============ HEADER (same style as reviews/contact) ============ */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 28px;
+      border-bottom:1px solid #1e293b;
+    }
+
+    .logo-wrap{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .logo-orb{
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      background:#020617;
+      border:2px solid var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .logo-orb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .logo-text-main{
+      font-family:"Segoe Script","Brush Script MT",system-ui;
+      font-size:20px;
+    }
+
+    .logo-sub{
+      font-size:10px;
+      color:var(--soft);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    nav{
+      display:flex;
+      gap:18px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+    }
+
+    nav a{
+      color:var(--soft);
+      text-decoration:none;
+      position:relative;
+      padding-bottom:3px;
+    }
+
+    nav a.active,nav a:hover{color:white}
+
+    nav a::after{
+      content:"";
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      height:2px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      transform:scaleX(0);
+      transition:.2s;
+    }
+
+    nav a.active::after{transform:scaleX(1)}
+
+    /* ============ ACCOUNT PILL (same base as reviews/contact) ============ */
+    .account-pill{
+      background:#0b0218;
+      border:1px solid #1f2933;
+      border-radius:var(--pill);
+      padding:8px 14px;
+      font-size:11px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      max-width:420px;
+    }
+
+    .avatar{
+      width:24px;
+      height:24px;
+      border-radius:50%;
+      background:#a855f7;
+      color:#020617;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:12px;
+      background-size:cover;
+      background-position:center;
+      overflow:hidden;
+      flex-shrink:0;
+    }
+
+    .account-status-lines{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-width:0;
+    }
+
+    .account-status-lines .name{
+      font-weight:600;
+    }
+
+    .account-status-lines .subline{
+      color:var(--soft);
+      font-size:11px;
+    }
+
+    .account-actions{
+      margin-left:auto;
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+      align-items:flex-end;
+    }
+
+    .account-actions a{
+      color:#c4b5fd;
+      font-size:11px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+    }
+
+    .provider-icon{
+      width:14px;
+      height:14px;
+      border-radius:999px;
+      background:#020617;
+      border:1px solid #4b5563;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex-shrink:0;
+    }
+    .provider-icon img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .login-with-provider{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+    }
+
+    /* small badges inside pill */
+    .account-badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:4px;
+      margin-top:2px;
+    }
+    .account-badge{
+      padding:2px 6px;
+      border-radius:999px;
+      border:1px solid #374151;
+      font-size:9px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#e5e7eb;
+      background:#020617;
+      white-space:nowrap;
+    }
+    .account-badge--staff{
+      border-color:#22c55e;
+      color:#bbf7d0;
+      background:rgba(34,197,94,.12);
+    }
+    .account-badge--customer{
+      border-color:#a855f7;
+    }
+    .account-badge--verified-customer{
+      border-color:#22c55e;
+    }
+    .account-badge--rich-customer{
+      border-color:#facc15;
+      color:#fef9c3;
+      background:rgba(250,204,21,.12);
+    }
+
+    /* ============ HERO ============ */
+    .hero{
+      padding:34px 28px 14px;
+    }
+
+    .hero-title{
+      font-size:30px;
+      font-weight:800;
+    }
+    .hero-title span{
+      background:linear-gradient(120deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .hero-sub{
+      margin-top:4px;
+      color:var(--soft);
+      font-size:13px;
+    }
+
+    /* ============ MAIN LAYOUT ============ */
+    .main{
+      padding:20px 28px 32px;
+      flex:1;
+    }
+
+    .account-layout{
+      display:grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap:16px;
+    }
+
+    @media(max-width:960px){
+      header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+      }
+      nav{flex-wrap:wrap;}
+      .account-pill{align-self:stretch;}
+
+      .account-layout{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:720px){
+      .hero{padding-inline:18px;}
+      .main{padding-inline:18px;}
+    }
+
+    /* ============ CARDS ============ */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      padding:16px 16px 14px;
+      font-size:13px;
+    }
+
+    .card-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      margin-bottom:8px;
+    }
+
+    .card-title{
+      font-weight:600;
+      font-size:13px;
+    }
+
+    .card-tag{
+      font-size:10px;
+      color:var(--soft);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+    }
+
+    .profile-main{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .profile-avatar-big{
+      width:52px;
+      height:52px;
+      border-radius:999px;
+      background:#111827;
+      border:2px solid #4b5563;
+      overflow:hidden;
+      flex-shrink:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:20px;
+    }
+    .profile-avatar-big img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .profile-lines{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .profile-name{
+      font-weight:600;
+      font-size:14px;
+    }
+    .profile-email{
+      font-size:12px;
+      color:var(--soft);
+    }
+    .profile-discord{
+      margin-top:4px;
+      font-size:11px;
+      color:#c4b5fd;
+    }
+
+    .profile-badges{
+      margin-top:6px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:5px;
+    }
+    .profile-badge{
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid #374151;
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#e5e7eb;
+    }
+
+    .profile-note{
+      margin-top:10px;
+      font-size:11px;
+      color:var(--soft);
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+      gap:10px;
+      margin-top:4px;
+    }
+
+    .stat-pill{
+      background:#020617;
+      border-radius:var(--radius);
+      border:1px solid #111827;
+      padding:8px 10px;
+      font-size:11px;
+    }
+    .stat-label{
+      color:var(--soft);
+      font-size:11px;
+    }
+    .stat-value{
+      margin-top:2px;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .empty-state{
+      font-size:12px;
+      color:var(--soft);
+      margin-top:4px;
+    }
+
+    .warn-text{
+      color:var(--danger);
+      font-size:12px;
+    }
+
+    /* ============ FOOTER ============ */
+    footer{
+      border-top:1px solid #1e293b;
+      padding:14px 26px;
+      font-size:11px;
+      color:var(--soft);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    footer a{
+      color:#c4b5fd;
+      text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-strip">
+    ACCOUNT OVERVIEW • ENCHANTEDSHOP • DIGITAL PRODUCTS
+  </div>
+
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-orb">
+        <img src="/assets/icons/enchanted-logo.png" alt="EnchantedShop logo" />
+      </div>
+      <div>
+        <div class="logo-text-main">EnchantedShop</div>
+        <div class="logo-sub">HOLIDAY 2025 DROP</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="/">Shop</a>
+      <a href="/reviews.html">Reviews</a>
+      <a href="/contact.html">Support</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+
+    <div class="account-pill">
+      <div class="avatar" id="accountAvatar">E</div>
+      <div id="accountStatus" class="account-status-lines">
+        Checking…
+      </div>
+      <div class="account-actions"></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title">
+      Your <span>Enchanted</span> account
+    </h1>
+    <p class="hero-sub">
+      See your profile, badges and purchase stats in one place.
+    </p>
+  </section>
+
+  <main class="main">
+    <div id="accountGuestNotice" class="card" style="display:none;margin-bottom:14px;">
+      <div class="card-title">Login required</div>
+      <p style="margin-top:4px;font-size:12px;color:var(--soft);">
+        You are currently not logged in. Use Google login from the header to see your account stats and badges.
+      </p>
+    </div>
+
+    <div class="account-layout" id="accountLayout" style="display:none;">
+      <!-- LEFT: profile card -->
+      <section class="card" id="profileCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Profile</div>
+            <div class="card-tag">Identity &amp; connected accounts</div>
+          </div>
+        </div>
+
+        <div class="profile-main">
+          <div class="profile-avatar-big" id="profileAvatarBig">
+            <span id="profileAvatarInitial">E</span>
+          </div>
+          <div class="profile-lines">
+            <div class="profile-name" id="profileName">–</div>
+            <div class="profile-email" id="profileEmail">–</div>
+            <div class="profile-discord" id="profileDiscord" style="display:none;"></div>
+
+            <div class="profile-badges" id="profileBadges"></div>
+          </div>
+        </div>
+
+        <p class="profile-note" id="profileNote">
+          Link your Discord to connect your purchases with your Discord identity.
+        </p>
+      </section>
+
+      <!-- RIGHT: stats card -->
+      <section class="card" id="statsCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Purchase stats</div>
+            <div class="card-tag">Calculated from your completed orders</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-pill">
+            <div class="stat-label">Total purchases</div>
+            <div class="stat-value" id="statPurchases">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Total spent</div>
+            <div class="stat-value" id="statSpent">€0.00</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Last purchase</div>
+            <div class="stat-value" id="statLastPurchase">–</div>
+          </div>
+        </div>
+
+        <p class="empty-state" id="statsEmpty">
+          No purchases yet. Once you buy something, stats will appear here.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div>EnchantedShop • Demo store</div>
+    <div>
+      <a href="/terms.html">Terms</a> •
+      <a href="/reviews.html">Reviews</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // small helper to slug badge text into CSS class
+  function badgeSlug(text) {
+    return (text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+  }
+
+  async function loadAccount() {
+    const avatar = document.getElementById("accountAvatar");
+    const status = document.getElementById("accountStatus");
+    const actions = document.querySelector(".account-actions");
+
+    const guestNotice = document.getElementById("accountGuestNotice");
+    const layout = document.getElementById("accountLayout");
+
+    const profileAvatarBig = document.getElementById("profileAvatarBig");
+    const profileAvatarInitial = document.getElementById("profileAvatarInitial");
+    const profileName = document.getElementById("profileName");
+    const profileEmail = document.getElementById("profileEmail");
+    const profileDiscord = document.getElementById("profileDiscord");
+    const profileBadges = document.getElementById("profileBadges");
+    const profileNote = document.getElementById("profileNote");
+
+    const statPurchases = document.getElementById("statPurchases");
+    const statSpent = document.getElementById("statSpent");
+    const statLast = document.getElementById("statLastPurchase");
+    const statsEmpty = document.getElementById("statsEmpty");
+
+    const returnTo = window.location.pathname + window.location.search;
+
+    function setAvatar(el, url, fallbackLetter) {
+      if (url) {
+        el.style.backgroundImage = "url('" + url + "')";
+        if (el === avatar) {
+          el.textContent = "";
+        } else if (el === profileAvatarBig) {
+          profileAvatarInitial.style.display = "none";
+        }
+      } else {
+        el.style.backgroundImage = "";
+        if (el === avatar) {
+          el.textContent = fallbackLetter || "E";
+        } else if (el === profileAvatarBig) {
+          profileAvatarInitial.textContent = fallbackLetter || "E";
+          profileAvatarInitial.style.display = "inline";
+        }
+      }
+    }
+
+    try {
+      const res = await fetch("/api/me");
+      if (!res.ok) throw new Error("API error");
+      const data = await res.json();
+
+      // Not logged in: show guest state
+      if (!data.loggedIn) {
+        status.innerHTML = `
+          <div class="account-status-lines">
+            <span class="name">Guest</span>
+            <span class="subline">Login to see your stats &amp; badges.</span>
+          </div>
+        `;
+        actions.innerHTML = `
+          <a href="https://discord.gg/enchanted" class="login-with-provider">
+            <span class="provider-icon">
+              <img src="/assets/icons/discord.png" alt="Discord icon" />
+            </span>
+            <span>Join Discord</span>
+          </a>
+          <a href="/auth/google?returnTo=${encodeURIComponent(returnTo)}" class="login-with-provider">
+            <span class="provider-icon">
+              <img src="/assets/icons/google.png" alt="Google icon" />
+            </span>
+            <span>Login with Google</span>
+          </a>
+        `;
+        setAvatar(avatar, null, "G");
+
+        guestNotice.style.display = "block";
+        layout.style.display = "none";
+        return;
+      }
+
+      // Logged-in user
+      const u = data.user || {};
+      const name = u.name || "Account";
+      const email = u.email || "No email";
+      const purchaseCount = typeof u.purchaseCount === "number" ? u.purchaseCount : 0;
+      const totalSpent = typeof u.totalSpent === "number" ? u.totalSpent : 0; // cents
+      const lastPurchaseAt = u.lastPurchaseAt || null;
+      const badges = Array.isArray(u.badges) ? u.badges : [];
+      const primaryAvatarUrl = u.avatarUrl || null;
+
+      // HEADER pill
+      const badgeRow =
+        badges.length > 0
+          ? `
+          <div class="account-badges">
+            ${badges
+              .map((b) => {
+                const slug = badgeSlug(b);
+                return `<span class="account-badge account-badge--${slug}">${b}</span>`;
+              })
+              .join("")}
+          </div>`
+          : "";
+
+      status.innerHTML = `
+        <div class="account-status-lines">
+          <span class="name">${name}</span>
+          <span class="subline">Purchases: ${purchaseCount}</span>
+          ${badgeRow}
+        </div>
+      `;
+
+      actions.innerHTML = `
+        ${u.isStaff ? '<a href="/staff">Staff dashboard</a>' : ""}
+        <a href="/logout" class="login-with-provider">
+          <span class="provider-icon">
+            <img src="/assets/icons/google.png" alt="Account icon" />
+          </span>
+          <span>Logout</span>
+        </a>
+      `;
+
+      setAvatar(avatar, primaryAvatarUrl, name.charAt(0) || "E");
+      setAvatar(profileAvatarBig, primaryAvatarUrl, name.charAt(0) || "E");
+
+      // PROFILE CARD
+      profileName.textContent = name;
+      profileEmail.textContent = email;
+
+      // Discord info
+      if (u.discord && u.discord.username) {
+        profileDiscord.style.display = "block";
+        const tag = u.discord.tag || u.discord.username;
+        profileDiscord.textContent = "Discord: " + tag;
+      } else {
+        profileDiscord.style.display = "none";
+      }
+
+      // profile badges
+      profileBadges.innerHTML = "";
+      if (badges.length) {
+        badges.forEach((b) => {
+          const el = document.createElement("span");
+          el.className = "profile-badge";
+          el.textContent = b;
+          profileBadges.appendChild(el);
+        });
+      }
+
+      profileNote.textContent = purchaseCount
+        ? "These stats are based on your Stripe / PayPal orders stored with this account."
+        : "Once you place an order with this login, you'll see more detailed stats here.";
+
+      // STATS CARD
+      statPurchases.textContent = String(purchaseCount);
+      const euro = (totalSpent / 100).toFixed(2);
+      statSpent.textContent = "€" + euro;
+
+      if (lastPurchaseAt) {
+        const d = new Date(lastPurchaseAt);
+        statLast.textContent = d.toLocaleString(undefined, {
+          dateStyle: "medium",
+          timeStyle: "short",
+        });
+      } else {
+        statLast.textContent = "–";
+      }
+
+      if (purchaseCount === 0) {
+        statsEmpty.style.display = "block";
+      } else {
+        statsEmpty.style.display = "none";
+      }
+
+      guestNotice.style.display = "none";
+      layout.style.display = "grid";
+    } catch (err) {
+      console.error(err);
+      status.textContent = "Cannot load account info";
+      actions.innerHTML = `
+        <a href="/auth/google?returnTo=${encodeURIComponent(returnTo)}" class="login-with-provider">
+          <span class="provider-icon">
+            <img src="/assets/icons/google.png" alt="Google icon" />
+          </span>
+          <span>Login</span>
+        </a>
+      `;
+      setAvatar(avatar, null, "E");
+      guestNotice.style.display = "block";
+      layout.style.display = "none";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", loadAccount);
+</script>
+</body>
+</html>

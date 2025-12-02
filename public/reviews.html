@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EnchantedShop – Reviews</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ================= RESET ================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ================= ROOT VARIABLES ================= */
+    :root{
+      --bg:#05020c;
+      --card:#0b0719;
+      --border:#1f2933;
+      --accent:#a855f7;
+      --accent2:#22d3ee;
+      --soft:#9ca3af;
+      --text:#f9fafb;
+      --pill:999px;
+      --radius:18px;
+
+      --accent-green:#22c55e;
+      --accent-yellow:#facc15;
+      --accent-red:#f87171;
+    }
+
+    /* ================= GLOBAL STYLES ================= */
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      overflow-x: hidden;
+    }
+
+    .page{
+      width:100%;
+      max-width:1440px;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Snow overlay */
+    .snow { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 1; }
+
+    /* ================= CRITICAL FIX: ACCOUNT ICONS ================= */
+    /* This prevents the Discord/Google icons from being huge */
+    .provider-icon {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: rgba(255,255,255,0.1);
+        vertical-align: middle;
+    }
+    .provider-icon img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* ================= HEADER & NAV ================= */
+    .holiday-lights {
+      width: 100%; height: 60px; background: linear-gradient(#b91c1c 0, #7f1d1d 18px, #120414 18px);
+      display: flex; justify-content: space-evenly; padding-top: 18px; border-bottom: 1px solid rgba(148,163,184,.25);
+      position: relative; z-index: 5; overflow: hidden;
+    }
+    .holiday-lights::before {
+      content: ""; position: absolute; left: -10px; right: -10px; top: 20px; height: 2px;
+      background: radial-gradient(circle at 50% 50%, #1f2937 0, transparent 60%); opacity: .9;
+    }
+    .holiday-lights span {
+      position: relative; width: 14px; height: 20px; border-radius: 50% 50% 55% 55%;
+      background: currentColor; box-shadow: 0 0 12px currentColor; transform-origin: top center;
+      animation: swing 2.4s ease-in-out infinite, glow 2.2s ease-in-out infinite;
+    }
+    .holiday-lights span::after {
+      content: ""; position: absolute; top: 4px; left: 4px; width: 4px; height: 6px;
+      border-radius: 50%; background: rgba(255,255,255,.65); opacity: .8;
+    }
+    .holiday-lights span:nth-child(5n+1) { color: #ff4d6a; }
+    .holiday-lights span:nth-child(5n+2) { color: #ffe45e; animation-delay: .2s; }
+    .holiday-lights span:nth-child(5n+3) { color: #7bf59c; animation-delay: .4s; }
+    .holiday-lights span:nth-child(5n+4) { color: #66c7ff; animation-delay: .6s; }
+    .holiday-lights span:nth-child(5n+5) { color: #f9a8ff; animation-delay: .8s; }
+    @keyframes swing { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+    @keyframes glow { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+    .top-strip{ background:#0b0218; border-bottom:1px solid #222; font-size:11px; text-transform:uppercase; letter-spacing:.14em; text-align:center; padding:7px; z-index:3; }
+
+    header{ display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-bottom:1px solid #1e293b; z-index:3; position:relative; }
+    .logo-wrap{ display:flex; gap:10px; align-items:center; }
+    .logo-orb{ width:32px; height:32px; border-radius:50%; border:2px solid var(--accent); overflow:hidden; }
+    .logo-orb img{ width:100%; height:100%; object-fit:cover; }
+    .logo-text-main{ font-family:"Segoe Script","Brush Script MT",system-ui; font-size:20px; }
+    .logo-sub{ font-size:10px; color:var(--soft); letter-spacing:.14em; text-transform:uppercase; }
+
+    nav{ display:flex; gap:18px; font-size:12px; text-transform:uppercase; letter-spacing:.14em; }
+    nav a{ color:var(--soft); text-decoration:none; position:relative; padding-bottom:3px; transition: color 0.2s; }
+    nav a.active, nav a:hover{ color:white; }
+    nav a::after{ content:""; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transform:scaleX(0); transition:.2s; }
+    nav a.active::after{ transform:scaleX(1); }
+
+    /* Account Pill */
+    .account-pill{ background:#0b0218; border:1px solid #1f2933; border-radius:var(--pill); padding:8px 14px; font-size:11px; display:flex; align-items:center; gap:12px; }
+    .account-main{ display:flex; align-items:center; gap:8px; }
+    .avatar{ width:28px; height:28px; border-radius:50%; background:#a855f7; color:#020617; display:flex; align-items:center; justify-content:center; overflow:hidden; font-weight:bold; font-size: 13px; }
+    .avatar img{ width:100%; height:100%; object-fit:cover; }
+    .account-status-lines{ display:flex; flex-direction:column; gap:2px; }
+    .account-actions{ display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
+    .account-actions a{ color:#c4b5fd; font-size:11px; text-decoration:none; display:flex; align-items:center; gap:6px; transition: color 0.2s; }
+    .account-actions a:hover { color: #fff; }
+
+    /* ================= HERO SECTION ================= */
+    .hero{ padding:40px 28px 20px; text-align:center; }
+    .hero-title{ font-size:34px; font-weight:800; margin-bottom: 8px; }
+    .hero-title span{ background:linear-gradient(120deg,var(--accent),var(--accent2)); -webkit-background-clip:text; color:transparent; }
+    .hero-sub{ margin-top:4px; color:var(--soft); font-size:14px; max-width: 600px; margin: 0 auto; line-height: 1.5; }
+    .hero-stats{ margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .hero-stat{ background:var(--card); border:1px solid var(--border); padding:8px 14px; border-radius:var(--pill); font-size:12px; color:var(--soft); display: flex; align-items: center; gap: 6px; }
+    .hero-stat strong { color: #fff; }
+
+    .main{ padding:24px 28px 48px; flex:1; position:relative; z-index:2; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+    /* ================= RATING SUMMARY ================= */
+    .rating-summary{
+        background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px;
+        display:grid; grid-template-columns: 1fr 2fr; gap:32px; align-items:center;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    @media(max-width: 768px) { 
+        .rating-summary { grid-template-columns: 1fr; gap: 20px; } 
+        .rating-left { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 20px; padding-right: 0; }
+    }
+
+    .rating-left { text-align: center; border-right: 1px solid var(--border); padding-right: 32px; }
+    .rating-score{ font-size:56px; font-weight:800; line-height: 1; color: var(--text); background: linear-gradient(to bottom, #fff, #9ca3af); -webkit-background-clip: text; color: transparent; }
+    .rating-stars{ color:var(--accent-yellow); font-size:20px; letter-spacing:3px; margin: 8px 0; }
+    .rating-count{ font-size:13px; color:var(--soft); }
+
+    .rating-breakdown { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .rating-bar-row { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--soft); }
+    .bar-label { min-width: 35px; font-weight: 600; }
+    .bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent-yellow); width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 4px; }
+    .bar-percent { min-width: 35px; text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* ================= TOOLBAR ================= */
+    .reviews-toolbar{
+        display:flex; justify-content:space-between; align-items:center; gap:16px; margin:32px 0 16px;
+        background: rgba(11, 7, 25, 0.5); padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .toolbar-label { font-size: 12px; color: var(--soft); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+    .filter-group{ display:flex; gap:8px; flex-wrap:wrap; }
+    .filter-chip{
+        border-radius:var(--pill); border:1px solid var(--border); background:var(--card);
+        color:var(--soft); padding:6px 14px; font-size:12px; cursor:pointer;
+        display:inline-flex; align-items:center; gap:6px; transition:.2s;
+    }
+    .filter-chip:hover { background: rgba(255,255,255,0.05); border-color: var(--soft); }
+    .filter-chip.active{ border-color:var(--accent); color:#fff; background: rgba(168, 85, 247, 0.15); }
+    .filter-chip .dot{ width:6px; height:6px; border-radius:50%; background:#64748b; transition:.2s; }
+    .filter-chip.active .dot{ background:var(--accent-green); }
+
+    .sort-select {
+        background: var(--card); border: 1px solid var(--border); color: var(--text);
+        padding: 6px 12px; border-radius: 8px; font-size: 12px; outline: none; cursor: pointer;
+    }
+    .sort-select:focus { border-color: var(--accent); }
+
+    /* ================= GRID & CARDS ================= */
+    .reviews-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; min-height: 200px; }
+
+    .review-card{
+        background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+        padding:20px; transition: all 0.2s ease; display: flex; flex-direction: column; position: relative;
+        overflow: hidden;
+    }
+    .review-card:hover{ transform:translateY(-4px); border-color:rgba(168, 85, 247, 0.5); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    
+    .review-header-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+    .review-user-info { display: flex; align-items: center; gap: 10px; }
+    .review-avatar-placeholder { 
+        width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #1e293b, #0f172a); 
+        display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--soft); font-size: 12px;
+    }
+    
+    .review-meta { display: flex; flex-direction: column; }
+    .review-title{ font-weight:700; font-size:14px; color: #fff; }
+    .review-date{ font-size:11px; color:var(--soft); }
+
+    .review-stars{ color:var(--accent-yellow); letter-spacing:1px; font-size: 14px; background: rgba(250, 204, 21, 0.1); padding: 4px 8px; border-radius: 6px; }
+
+    .review-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .review-product{
+        display:inline-flex; align-items:center; gap:6px; font-size:10px;
+        color:var(--soft); padding:4px 10px; border-radius:4px; border:1px solid var(--border); background:rgba(255,255,255,0.03);
+    }
+    .review-verified{
+        padding:4px 10px; border-radius:4px; font-size:10px;
+        background:rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.4); color:#4ade80;
+        text-transform:uppercase; letter-spacing:.05em; display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    .review-text{ margin-top:12px; font-size:13px; color:#d1d5db; line-height:1.6; flex: 1; }
+
+    /* STATES */
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--soft); border: 1px dashed var(--border); border-radius: var(--radius); background: rgba(11, 7, 25, 0.3); }
+    .empty-icon { font-size: 32px; margin-bottom: 12px; opacity: 0.5; }
+    .retry-btn { margin-top: 15px; padding: 8px 16px; background: var(--border); color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .retry-btn:hover { background: var(--accent); }
+
+    .load-more-container { text-align: center; margin-top: 30px; }
+    .btn-load-more {
+        background: transparent; border: 1px solid var(--border); color: var(--soft);
+        padding: 10px 24px; border-radius: var(--pill); cursor: pointer; font-size: 13px; transition: 0.2s;
+    }
+    .btn-load-more:hover { border-color: var(--accent); color: white; background: rgba(168, 85, 247, 0.1); }
+
+    /* ================= REVIEW FORM ================= */
+    .review-form-wrap{
+        margin-top:40px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+        padding:24px; font-size:13px; position: relative; overflow: hidden;
+    }
+    .review-form-wrap::before {
+        content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+        background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    }
+
+    .review-form-title{ font-weight:700; font-size: 18px; margin-bottom:6px; color: white; }
+    .review-form-sub{ font-size:13px; color:var(--soft); margin-bottom:20px; }
+    
+    .review-form-row{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
+    .review-form-row label{ font-size:11px; color:var(--soft); display:block; margin-bottom:6px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    
+    .review-form-row input, .review-form-row select, .review-form-row textarea{
+        border-radius:8px; border:1px solid #334155; background:#0f172a; color:white;
+        font-size:13px; padding:12px; width: 100%; transition: all 0.2s; outline: none;
+    }
+    .review-form-row input:focus, .review-form-row select:focus, .review-form-row textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2); }
+    .review-form-row > div { flex: 1; min-width: 200px; }
+    .review-form-row textarea{ min-height:100px; resize:vertical; }
+
+    .review-form-actions{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+    
+    .btn-submit-review{
+        padding:12px 28px; border-radius:8px; border:none;
+        background:linear-gradient(135deg,#22c55e,#10b981);
+        font-size:13px; color:#022c22; cursor:pointer; font-weight:700; transition: all 0.2s;
+        box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    }
+    .btn-submit-review:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4); }
+    .btn-submit-review:disabled{ opacity:.6; cursor:not-allowed; transform: none; box-shadow: none; }
+
+    .review-form-status{ font-size:12px; font-weight: 500; }
+    .review-form-status.error{color:#f87171;}
+    .review-form-status.success{color:#4ade80;}
+
+    /* FOOTER */
+    .cta-review{ 
+        margin-top:24px; padding:16px; border-radius:var(--radius); border:1px solid var(--border); 
+        background: rgba(30, 41, 59, 0.4); font-size:13px; color:var(--soft); 
+        display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; 
+    }
+    .cta-review a{ 
+        padding:8px 16px; border-radius:6px; text-decoration:none; font-size:12px; font-weight: 600;
+        color:#fff; background: #1e293b; border: 1px solid rgba(255,255,255,0.1); transition: background 0.2s;
+    }
+    .cta-review a:hover { background: #334155; }
+
+    .footer-note{ margin-top:32px; font-size:11px; color:var(--soft); text-align: center; opacity: 0.5; }
+    
+    footer{ 
+        border-top:1px solid #1e293b; padding:24px 28px; font-size:12px; color:var(--soft); 
+        display:flex; justify-content:space-between; flex-wrap:wrap; z-index:2; position:relative; background: var(--bg);
+    }
+    footer a{ color:#c4b5fd; text-decoration:none; transition: color 0.2s; }
+    footer a:hover { color: white; text-decoration: underline; }
+
+    @media(max-width:960px){ header{ flex-direction:column; align-items:flex-start; gap:12px; } nav{flex-wrap:wrap;} .account-pill{align-self:stretch;} .account-actions{align-items:flex-start;} }
+    @media(max-width:720px){ .hero{padding-inline:18px;} .main{padding-inline:18px;} }
+  </style>
+</head>
+<body>
+
+<div class="snow" id="snowLayer"></div>
+
+<div class="page">
+
+  <div class="holiday-lights">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="top-strip">
+    COMMUNITY REVIEWS • PREMIUM DIGITAL PRODUCTS • ENCHANTEDSHOP
+  </div>
+
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-orb"><img src="/assets/logo/enchanted-logo.png" alt="Logo" /></div>
+      <div>
+        <div class="logo-text-main">EnchantedShop</div>
+        <div class="logo-sub">HOLIDAY 2025 DROP</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="/index.html">Shop</a>
+      <a href="/reviews.html" class="active">Reviews</a>
+      <a href="/contact.html">Support</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+
+    <div class="account-pill">
+      <div class="account-main">
+        <div class="avatar" id="accountAvatar"><span class="avatar-initial">E</span></div>
+        <div id="accountStatus" class="account-status-lines">
+          Checking…
+        </div>
+      </div>
+      <div class="account-actions" id="accountActions"></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title">
+      What customers say about <span>Enchanted</span>
+    </h1>
+    <p class="hero-sub">
+      We believe in transparency. Read real feedback from verified customers about our instant delivery and support.
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>★ <span id="ratingAverage">--</span></strong> / 5 Rating</div>
+      <div class="hero-stat"><strong>✓</strong> Verified Purchases</div>
+      <div class="hero-stat"><strong>⚡</strong> Instant Delivery</div>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="rating-summary" aria-label="Rating summary">
+      <div class="rating-left">
+        <div class="rating-score" id="ratingScore">0.0</div>
+        <div class="rating-stars" id="ratingStars">☆☆☆☆☆</div>
+        <div class="rating-count">Based on <strong id="ratingCount" style="color:white">0</strong> reviews</div>
+      </div>
+      <div class="rating-right">
+        <div class="rating-breakdown" id="ratingBars">
+          <div style="text-align:center; color:var(--soft);">Loading statistics...</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="reviews-toolbar">
+      <div class="toolbar-left">
+        <span class="toolbar-label">Filter:</span>
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-chip active" data-filter="all"><span class="dot"></span> All</button>
+          <button class="filter-chip" data-filter="5"><span class="dot"></span> 5★ Only</button>
+          <button class="filter-chip" data-filter="4"><span class="dot"></span> 4★ Only</button>
+          <button class="filter-chip" data-filter="1-3"><span class="dot"></span> 1-3 Stars</button>
+        </div>
+      </div>
+      
+      <div class="toolbar-right">
+        <select class="sort-select" id="sortSelect">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="highest">Highest Rating</option>
+          <option value="lowest">Lowest Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="reviews-grid" id="reviewsGrid">
+      <div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--soft);">Loading reviews...</div>
+    </section>
+
+    <div class="load-more-container" id="loadMoreContainer" style="display:none;">
+      <button class="btn-load-more" id="loadMoreBtn">Load More Reviews</button>
+    </div>
+
+    <section class="review-form-wrap" id="reviewFormSection">
+      <div class="review-form-title">Write a Review</div>
+      <div class="review-form-sub">
+        Share your experience. Your feedback helps us improve and helps others choose.
+      </div>
+
+      <form id="reviewForm">
+        <div class="review-form-row">
+          <div>
+            <label for="reviewName">Name (Optional)</label>
+            <input type="text" id="reviewName" name="name" placeholder="Anonymous" maxlength="30" />
+          </div>
+          <div>
+            <label for="reviewRole">Role (Optional)</label>
+            <input type="text" id="reviewRole" name="role" placeholder="e.g. Verified Customer" maxlength="30" />
+          </div>
+          <div>
+            <label for="reviewRating">Rating</label>
+            <select id="reviewRating" name="rating" required>
+              <option value="5" selected>★★★★★ – Excellent</option>
+              <option value="4">★★★★☆ – Good</option>
+              <option value="3">★★★☆☆ – Average</option>
+              <option value="2">★★☆☆☆ – Poor</option>
+              <option value="1">★☆☆☆☆ – Bad</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="review-form-row">
+          <div>
+            <label for="reviewText">Review</label>
+            <textarea id="reviewText" name="text" placeholder="How was the delivery speed? Did the product work as expected?" maxlength="500" required></textarea>
+          </div>
+        </div>
+
+        <div class="review-form-actions">
+          <div class="review-form-status" id="reviewFormStatus"></div>
+          <button type="submit" class="btn-submit-review" id="reviewSubmitBtn">Post Review</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="cta-review">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:20px;">🎧</span>
+        <div>
+          <strong style="color:white;">Have a problem with your order?</strong><br />
+          <span>Don't leave a negative review yet! Contact support for a replacement.</span>
+        </div>
+      </div>
+      <a href="/contact.html">Open Ticket</a>
+    </div>
+
+    <p class="footer-note">
+      Reviews are moderated. Spam or irrelevant content will be removed automatically.
+    </p>
+  </main>
+
+  <footer>
+    <div>© 2025 EnchantedShop • Demo store</div>
+    <div style="display:flex; gap:16px;">
+      <a href="/terms.html">Terms of Service</a>
+      <a href="/reviews.html">Reviews</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="/shop.js" defer></script>
+
+<script>
+  let allReviews = [];
+  let displayedReviews = [];
+  let itemsToShow = 6;
+  
+  // 1. Time Formatter
+  function timeAgo(dateString) {
+    const date = new Date(dateString);
+    const now = new Date();
+    const seconds = Math.floor((now - date) / 1000);
+    
+    if (seconds < 60) return "Just now";
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes}m ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours}h ago`;
+    const days = Math.floor(hours / 24);
+    if (days < 30) return `${days}d ago`;
+    
+    return date.toLocaleDateString();
+  }
+
+  // 2. Create Card HTML
+  function createReviewCard(review) {
+    const card = document.createElement('article');
+    card.className = 'review-card';
+    
+    const fullStars = "★★★★★";
+    const emptyStars = "☆☆☆☆☆";
+    const starStr = fullStars.slice(0, review.rating) + emptyStars.slice(review.rating);
+    const initial = (review.name || "A").charAt(0).toUpperCase();
+
+    // Secure text content
+    const titleDiv = document.createElement('div'); titleDiv.className = 'review-title'; titleDiv.textContent = review.name || "Customer";
+    const textDiv = document.createElement('div'); textDiv.className = 'review-text'; textDiv.textContent = review.text;
+    
+    const metaDiv = document.createElement('div'); metaDiv.className = 'review-meta';
+    metaDiv.appendChild(titleDiv);
+    
+    const dateSpan = document.createElement('span'); dateSpan.className = 'review-date'; 
+    dateSpan.textContent = timeAgo(review.createdAt || review.date);
+    metaDiv.appendChild(dateSpan);
+
+    const verifiedHtml = review.verified 
+      ? `<span class="review-verified">Verified Purchase</span>` 
+      : '';
+
+    card.innerHTML = `
+      <div class="review-header-top">
+        <div class="review-user-info">
+            <div class="review-avatar-placeholder">${initial}</div>
+        </div>
+        <div class="review-stars">${starStr}</div>
+      </div>
+    `;
+    
+    const headerRow = card.querySelector('.review-user-info');
+    headerRow.appendChild(metaDiv);
+
+    const tagContainer = document.createElement('div');
+    tagContainer.className = 'review-tags';
+    
+    const tag = document.createElement('span'); tag.className = 'review-product'; tag.textContent = `🛒 ${review.tag || review.role || 'Item'}`;
+    tagContainer.appendChild(tag);
+    
+    if(review.verified) {
+        const vSpan = document.createElement('span'); vSpan.className = 'review-verified'; vSpan.textContent = '✓ Verified';
+        tagContainer.appendChild(vSpan);
+    }
+    
+    card.appendChild(tagContainer);
+    card.appendChild(textDiv);
+
+    return card;
+  }
+
+  // 3. Update Stats
+  function updateStats(reviews) {
+    const total = reviews.length;
+    const barsContainer = document.getElementById('ratingBars');
+    
+    if (total === 0) {
+      document.getElementById('ratingScore').textContent = "0.0";
+      document.getElementById('ratingCount').textContent = "0";
+      barsContainer.innerHTML = '<div style="text-align:center; color:var(--soft);">No ratings yet.</div>';
+      return;
+    }
+
+    let sum = 0; const counts = { 5:0, 4:0, 3:0, 2:0, 1:0 };
+    reviews.forEach(r => {
+      const val = Math.min(5, Math.max(1, parseInt(r.rating) || 0));
+      sum += val; counts[val] = (counts[val] || 0) + 1;
+    });
+
+    const avg = (sum / total).toFixed(1);
+    document.getElementById('ratingScore').textContent = avg;
+    document.getElementById('ratingAverage').textContent = avg;
+    document.getElementById('ratingCount').textContent = total;
+
+    barsContainer.innerHTML = '';
+    for (let i = 5; i >= 1; i--) {
+      const pct = Math.round((counts[i] / total) * 100);
+      const row = document.createElement('div'); row.className = 'rating-bar-row';
+      row.innerHTML = `<span class="bar-label">${i} ★</span><div class="bar-track"><div class="bar-fill" style="width: ${pct}%"></div></div><span class="bar-percent">${pct}%</span>`;
+      barsContainer.appendChild(row);
+    }
+  }
+
+  // 4. Fetch Reviews & Sort/Filter Logic
+  async function initReviews() {
+    const grid = document.getElementById('reviewsGrid');
+    
+    try {
+      const res = await fetch('/api/reviews');
+      if (!res.ok) throw new Error("API Error");
+      const data = await res.json();
+      allReviews = Array.isArray(data) ? data : (data.reviews || []);
+      
+      applyFiltersAndSort(); // Initial render
+
+    } catch (e) {
+      console.error(e);
+      grid.innerHTML = `
+        <div class="empty-state">
+            <div class="empty-icon">⚠️</div>
+            <div>Failed to load reviews.</div>
+            <div style="font-size:11px; margin-top:5px;">Server might be offline or restarting.</div>
+            <button class="retry-btn" onclick="initReviews()">Try Again</button>
+        </div>`;
+    }
+  }
+
+  function applyFiltersAndSort() {
+    const filter = document.querySelector('.filter-chip.active').dataset.filter;
+    const sort = document.getElementById('sortSelect').value;
+
+    // Filter
+    let filtered = allReviews;
+    if (filter === '5') filtered = allReviews.filter(r => r.rating == 5);
+    if (filter === '4') filtered = allReviews.filter(r => r.rating == 4);
+    if (filter === '1-3') filtered = allReviews.filter(r => r.rating <= 3);
+
+    // Sort
+    filtered.sort((a,b) => {
+        const dateA = new Date(a.createdAt || a.date).getTime();
+        const dateB = new Date(b.createdAt || b.date).getTime();
+        const rateA = Number(a.rating);
+        const rateB = Number(b.rating);
+
+        if(sort === 'newest') return dateB - dateA;
+        if(sort === 'oldest') return dateA - dateB;
+        if(sort === 'highest') return rateB - rateA;
+        if(sort === 'lowest') return rateA - rateB;
+        return 0;
+    });
+
+    displayedReviews = filtered;
+    itemsToShow = 6; // Reset view count
+    renderGrid();
+    updateStats(allReviews); // Stats always reflect TOTAL reviews
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('reviewsGrid');
+    const loadMoreContainer = document.getElementById('loadMoreContainer');
+    
+    grid.innerHTML = '';
+
+    if (displayedReviews.length === 0) {
+      grid.innerHTML = `<div class="empty-state">No reviews found matching this filter.</div>`;
+      loadMoreContainer.style.display = 'none';
+      return;
+    }
+
+    const slice = displayedReviews.slice(0, itemsToShow);
+    slice.forEach(r => grid.appendChild(createReviewCard(r)));
+
+    // Handle Load More Visibility
+    if (itemsToShow < displayedReviews.length) {
+        loadMoreContainer.style.display = 'block';
+        document.getElementById('loadMoreBtn').textContent = `Load More (${displayedReviews.length - itemsToShow} remaining)`;
+    } else {
+        loadMoreContainer.style.display = 'none';
+    }
+  }
+
+  // Event Listeners
+  document.getElementById('loadMoreBtn').addEventListener('click', () => {
+    itemsToShow += 6;
+    renderGrid();
+  });
+
+  document.getElementById('sortSelect').addEventListener('change', applyFiltersAndSort);
+
+  document.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFiltersAndSort();
+    });
+  });
+
+  document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('reviewSubmitBtn');
+    const status = document.getElementById('reviewFormStatus');
+    const payload = {
+      name: document.getElementById('reviewName').value,
+      role: document.getElementById('reviewRole').value,
+      rating: document.getElementById('reviewRating').value,
+      text: document.getElementById('reviewText').value
+    };
+
+    btn.disabled = true; btn.textContent = "Posting..."; status.textContent = "";
+    try {
+      const res = await fetch('/api/reviews', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+      if (res.ok) {
+        const newRev = await res.json();
+        allReviews.unshift(newRev);
+        applyFiltersAndSort();
+        status.textContent = "Posted successfully!"; status.className = "review-form-status success";
+        document.getElementById('reviewForm').reset();
+      } else throw new Error("Failed");
+    } catch (e) {
+      status.textContent = "Error posting review."; status.className = "review-form-status error";
+    } finally { btn.disabled = false; btn.textContent = "Post Review"; }
+  });
+
+  // Init
+  document.addEventListener('DOMContentLoaded', initReviews);
+
+</script>
+</body>
+</html>

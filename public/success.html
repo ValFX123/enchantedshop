@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Successful – EnchantedShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      /* Green success theme mixed with dark background */
+      background:
+        radial-gradient(circle at top, #16a34a 0, #052e16 45%, #020617 100%),
+        linear-gradient(135deg, #050214 0%, #020013 100%);
+      color: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      max-width: 560px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Floating brand tag */
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      margin-bottom: 14px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.8);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #e5e7eb;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #4ade80 0, #16a34a 50%, #166534 100%);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.9);
+      animation: pulse 2s infinite;
+    }
+
+    .brand-name {
+      font-weight: 600;
+    }
+
+    /* Main Card */
+    .card {
+      width: 100%;
+      background-color: rgba(15, 23, 42, 0.96);
+      background-image: radial-gradient(circle at top left, rgba(34, 197, 94, 0.15), transparent 55%);
+      border-radius: 22px;
+      padding: 26px 24px 20px;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      box-shadow:
+        0 22px 50px rgba(22, 163, 74, 0.3),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      opacity: 0.4;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(74, 222, 128, 0.18) 0, transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(96, 165, 250, 0.15) 0, transparent 55%);
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #22c55e 0, #15803d 55%, #052e16 100%);
+      box-shadow:
+        0 0 30px rgba(34, 197, 94, 0.6),
+        0 0 0 2px rgba(6, 95, 70, 0.7);
+      animation: pop 450ms ease-out backwards;
+    }
+
+    .icon-circle span {
+      font-size: 28px;
+    }
+
+    .status-text h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .status-text p {
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .order-meta {
+      margin: 12px 0 16px;
+      font-size: 12px;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .order-meta strong {
+      color: #e5e7eb;
+      font-weight: 600;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      background: rgba(6, 95, 70, 0.35);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #bbf7d0;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      margin-top: 10px;
+      border-radius: 14px;
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+      padding: 12px 14px;
+      font-size: 13px;
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: #d1d5db;
+    }
+
+    .summary-row.total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 600;
+      color: #e5e7eb;
+      font-size: 14px;
+    }
+
+    /* --- DELIVERED ITEM STYLE --- */
+    .delivery-container {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(74, 222, 128, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .delivery-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #4ade80;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .delivery-box {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: "Courier New", Courier, monospace;
+      color: #e5e7eb;
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-all;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    
+    .delivery-box:hover {
+        background: rgba(34, 197, 94, 0.1);
+        border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .copy-hint {
+        font-size: 10px;
+        color: #6ee7b7;
+        background: rgba(6, 95, 70, 0.5);
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .notice {
+      font-size: 12px;
+      color: #9ca3af;
+      margin: 16px 0 8px;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    a.btn-primary,
+    button.btn-primary {
+      flex: 1 1 160px;
+      text-align: center;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #22c55e, #4ade80);
+      text-decoration: none;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.2s;
+    }
+
+    a.btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(34, 197, 94, 0.4);
+    }
+
+    a.btn-secondary {
+      flex: 1 1 120px;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.6);
+      text-decoration: none;
+      color: #e5e7eb;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    a.btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #e5e7eb;
+    }
+
+    .footer-hint {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    .footer-hint a { color: #86efac; text-decoration: none; }
+    .footer-hint a:hover { text-decoration: underline; }
+
+    @keyframes pop {
+      0% { transform: scale(0.4); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 18px; }
+      .card { padding: 22px 18px 18px; }
+      .status-row { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="shell">
+    <div class="brand-tag">
+      <span class="brand-dot"></span>
+      <span class="brand-name">EnchantedShop</span>
+      <span>• Payment confirmed</span>
+    </div>
+
+    <main class="card">
+      <div class="card-inner">
+        <section class="status-row">
+          <div class="icon-circle">
+            <span>✅</span>
+          </div>
+          <div class="status-text">
+            <h1>Payment successful</h1>
+            <p>Thank you! Your payment has been secured.</p>
+          </div>
+        </section>
+
+        <section class="order-meta">
+          <span><strong>ID:</strong> <span id="orderId">#ES-...</span></span>
+          <span class="chip">Digital delivery</span>
+          <span class="chip" style="background: rgba(34,211,238,0.15); border-color: rgba(34,211,238,0.4); color: #67e8f9;">Instant</span>
+        </section>
+
+        <section class="summary-box">
+          <div class="summary-row">
+            <span>Product</span>
+            <span id="productName">Discord Nitro</span>
+          </div>
+          <div class="summary-row">
+            <span>Status</span>
+            <span style="color: #4ade80;">Paid via PayPal</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total paid</span>
+            <span id="amountPaid">€4.39</span>
+          </div>
+
+          <div class="delivery-container">
+            <span class="delivery-label">Delivered Item</span>
+            <div class="delivery-box" onclick="copyContent()" title="Click to Copy">
+                <span id="delivered-content-text">Your code will appear here.</span>
+                <span class="copy-hint">COPY</span>
+            </div>
+          </div>
+        </section>
+
+        <p class="notice">
+          Your product is ready. Click the box above to copy your code or use the download button below.
+        </p>
+
+        <div class="actions">
+          <a href="#" class="btn-primary" onclick="copyContent(); return false;">Download Now</a>
+          <a href="index.html" class="btn-secondary">← Back to Shop</a>
+        </div>
+
+        <p class="footer-hint">
+          Need help? <a href="contact.html">Contact Support</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Helper to safely parse JSON from storage
+    function loadJson(key) {
+      try {
+        const raw = sessionStorage.getItem(key) || localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // -----------------------------
+    // 1. URL params & storage
+    // -----------------------------
+    const urlParams   = new URLSearchParams(window.location.search);
+
+    const urlOrderId  = urlParams.get("order");
+    const productParam = urlParams.get("product");
+    const amountParam  = urlParams.get("amount") || urlParams.get("price") || urlParams.get("p");
+    const contentParam = urlParams.get("content") || urlParams.get("key");
+
+    const storedProduct   = loadJson("enchanted_selected_product");
+    const storedPurchase  = loadJson("enchanted_last_purchase"); // optional if you want to store extra info
+
+    // Map IDs to Nice Names
+    const productNames = {
+      nitro: "Discord Nitro",
+      spotify: "Spotify Premium",
+      serverboost: "Server Boosts",
+      netflix: "Netflix",
+      disney: "Disney+",
+      hbomax: "HBO Max",
+      prime: "Prime Video",
+      chatgpt: "ChatGPT Plus",
+      youtube: "YouTube Premium",
+      nordvpn: "NordVPN",
+      crunchyroll: "Crunchyroll",
+      ipvanish: "IPVanish",
+      fivem: "FiveM Ready",
+    };
+
+    // Optional: map of default prices per product (EDIT THESE to your real prices)
+    const productPrices = {
+      nitro: "€4.39",
+      spotify: "€4.39",        // <-- update to your real Spotify price
+      serverboost: "€3.99",
+      netflix: "€2.99",
+      disney: "€2.99",
+      hbomax: "€2.99",
+      prime: "€2.99",
+      chatgpt: "€9.99",
+      youtube: "€3.49",
+      nordvpn: "€3.49",
+      crunchyroll: "€2.49",
+      ipvanish: "€2.49",
+      fivem: "€4.99",
+    };
+
+    // -----------------------------
+    // 2. Order ID display
+    // -----------------------------
+    const generatedId =
+      urlOrderId ||
+      ("ES-" + Math.floor(100000 + Math.random() * 900000));
+    document.getElementById("orderId").textContent = "#" + generatedId;
+
+    // -----------------------------
+    // 3. Product name logic
+    // -----------------------------
+    let productId = productParam;
+
+    if (!productId && storedProduct && storedProduct.id) {
+      productId = storedProduct.id;
+    }
+
+    const niceName =
+      (productId && productNames[productId]) ||
+      (storedProduct && storedProduct.name) ||
+      (productId || "Discord Nitro");
+
+    document.getElementById("productName").textContent = niceName;
+
+    // -----------------------------
+    // 4. Amount paid
+    // -----------------------------
+    let amountText = null;
+
+    if (amountParam) {
+      // If plain digits, treat as cents
+      const clean = amountParam.replace(",", ".");
+      if (/^\d+$/.test(clean)) {
+        const cents = Number(clean);
+        amountText = "€" + (cents / 100).toFixed(2);
+      } else if (/^\d+(\.\d+)?$/.test(clean)) {
+        const num = Number(clean);
+        amountText = "€" + num.toFixed(2);
+      } else {
+        // Already formatted like "€4.39"
+        amountText = amountParam;
+      }
+    } else if (productId && productPrices[productId]) {
+      // Fallback to product price map if URL doesn't provide amount
+      amountText = productPrices[productId];
+    } else if (storedPurchase && storedPurchase.amount) {
+      // Optional: allow JS to store the amount directly
+      amountText = storedPurchase.amount;
+    }
+
+    if (amountText) {
+      document.getElementById("amountPaid").textContent = amountText;
+    }
+
+    // -----------------------------
+    // 5. Delivered content (key)
+    // -----------------------------
+    let deliveredText = null;
+
+    if (contentParam) {
+      deliveredText = contentParam;
+    } else if (storedPurchase && storedPurchase.delivered) {
+      // If you set this in JS before redirecting
+      deliveredText = storedPurchase.delivered;
+    }
+
+    if (deliveredText) {
+      document.getElementById("delivered-content-text").innerText = deliveredText;
+    } else {
+      document.getElementById("delivered-content-text").innerText =
+        "Your code will appear here or be sent to your email/Discord.";
+    }
+
+    // 6. Copy Functionality
+    function copyContent() {
+      const content = document.getElementById("delivered-content-text").innerText;
+      navigator.clipboard.writeText(content).then(() => {
+        const hint = document.querySelector(".copy-hint");
+        const originalText = hint.innerText;
+        hint.innerText = "COPIED!";
+        hint.style.background = "#22c55e";
+        hint.style.color = "#052e16";
+        
+        setTimeout(() => {
+          hint.innerText = originalText;
+          hint.style.background = "rgba(6, 95, 70, 0.5)";
+          hint.style.color = "#6ee7b7";
+        }, 2000);
+      });
+    }
+    window.copyContent = copyContent;
+
+    // 7. Confetti Effect
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+    const colors = ["#22c55e", "#4ade80", "#a855f7", "#f472b6", "#ffffff"];
+
+    function createPiece() {
+      return {
+        x: Math.random() * canvas.width,
+        y: -20,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: Math.random() * 8 + 4,
+        speedY: Math.random() * 3 + 2,
+        speedX: Math.random() * 2 - 1,
+      };
+    }
+
+    for (let i = 0; i < 100; i++) pieces.push(createPiece());
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, index) => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speedY;
+        p.x += p.speedX;
+        if (p.y > canvas.height) pieces[index] = createPiece();
+      });
+      requestAnimationFrame(drawConfetti);
+    }
+    
+    drawConfetti();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>

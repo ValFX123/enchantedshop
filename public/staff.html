@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard • EnchantedShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-panel: #1e293b;
+            --bg-hover: #2d3a52;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+            box-shadow: 4px 0 12px rgba(0,0,0,0.3);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 14px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            transition: all 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+            padding-left: 13px;
+        }
+
+        .user-mini {
+            margin-top: auto;
+            padding: 16px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .avatar { 
+            width: 40px; 
+            height: 40px; 
+            background: linear-gradient(135deg, var(--primary) 0%, #ec4899 100%);
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: bold; 
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .logout-btn {
+            margin-left: auto;
+            color: var(--danger);
+            text-decoration: none;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+        .logout-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main {
+            margin-left: 280px;
+            flex: 1;
+            padding: 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        h1 { 
+            font-size: 32px; 
+            font-weight: 700;
+            background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .date-display { 
+            color: var(--text-muted); 
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* --- CARDS --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), #ec4899);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(139, 92, 246, 0.2);
+            border-color: var(--primary);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-label { 
+            font-size: 12px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            color: var(--text-muted); 
+            font-weight: 600; 
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-value { 
+            font-size: 32px; 
+            font-weight: 700; 
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .card-trend { 
+            font-size: 13px; 
+            color: var(--text-muted);
+        }
+        
+        .trend-up { 
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* --- LAYOUT GRID --- */
+        .dashboard-split {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 1200px) { 
+            .dashboard-split { 
+                grid-template-columns: 1fr; 
+            }
+            .sidebar {
+                width: 260px;
+            }
+            .main {
+                margin-left: 260px;
+            }
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* --- TABLE --- */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .table-container::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+            border-radius: 4px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            font-size: 14px;
+        }
+        
+        th { 
+            text-align: left; 
+            color: var(--text-muted); 
+            padding: 12px 16px; 
+            border-bottom: 2px solid var(--border); 
+            font-weight: 600; 
+            font-size: 11px; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            background: var(--bg-panel);
+            z-index: 1;
+        }
+        
+        td { 
+            padding: 16px; 
+            border-bottom: 1px solid var(--border); 
+            color: var(--text-main);
+        }
+        
+        tr:last-child td { 
+            border-bottom: none; 
+        }
+        
+        tr:hover td { 
+            background: var(--bg-hover);
+        }
+
+        .order-row {
+            cursor: pointer;
+        }
+
+        .badge { 
+            padding: 5px 10px; 
+            border-radius: 6px; 
+            font-size: 11px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .bg-paid { 
+            background: rgba(16, 185, 129, 0.2); 
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .bg-pending { 
+            background: rgba(245, 158, 11, 0.2); 
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+        
+        .bg-created { 
+            background: rgba(59, 130, 246, 0.2); 
+            color: var(--info);
+            border: 1px solid var(--info);
+        }
+        
+        .bg-paypal { 
+            background: #003087; 
+            color: white;
+        }
+        
+        .bg-stripe { 
+            background: #635bff; 
+            color: white;
+        }
+
+        /* --- FORMS --- */
+        .input-group { 
+            margin-bottom: 18px; 
+        }
+        
+        label { 
+            display: block; 
+            font-size: 12px; 
+            margin-bottom: 8px; 
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        input:focus, select:focus, textarea:focus { 
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn:hover:not(:disabled) { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .btn-outline { 
+            background: transparent; 
+            border: 2px solid var(--border);
+        }
+        
+        .btn-outline:hover { 
+            background: var(--bg-hover);
+            border-color: var(--primary);
+        }
+
+        /* small chip-style button for modal */
+        .btn-chip {
+            margin-top: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .btn-chip:hover {
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* --- STOCK LIST --- */
+        .stock-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .stock-item:last-child {
+            border-bottom: none;
+        }
+
+        .stock-name {
+            text-transform: capitalize;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .stock-count {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .count-low { 
+            color: var(--warning);
+        }
+        
+        .count-good { 
+            color: var(--success);
+        }
+        
+        .count-zero { 
+            color: var(--danger);
+        }
+
+        /* --- TOAST --- */
+        #toast {
+            position: fixed; 
+            bottom: 24px; 
+            right: 24px;
+            background: var(--bg-panel); 
+            border: 1px solid var(--border);
+            padding: 16px 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+            transform: translateY(150%); 
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            min-width: 300px;
+        }
+        
+        #toast.show { 
+            transform: translateY(0); 
+        }
+
+        #toastIcon {
+            font-size: 24px;
+        }
+
+        #toastMsg {
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        /* --- LOADERS --- */
+        #loadingOverlay {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: var(--bg-dark); 
+            z-index: 999;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            flex-direction: column;
+        }
+        
+        .spinner { 
+            width: 50px; 
+            height: 50px; 
+            border: 4px solid rgba(139, 92, 246, 0.2); 
+            border-radius: 50%; 
+            border-top-color: var(--primary); 
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin { 
+            to { transform: rotate(360deg); } 
+        }
+
+        /* --- EMPTY STATE --- */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* --- ORDER DETAIL MODAL --- */
+        .order-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .order-modal-backdrop.show {
+            display: flex;
+        }
+
+        .order-modal {
+            background: var(--bg-panel);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 20px 22px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            position: relative;
+        }
+
+        .order-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .order-modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .order-modal-close {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 999px;
+        }
+
+        .order-modal-close:hover {
+            background: rgba(148, 163, 184, 0.18);
+            color: #e5e7eb;
+        }
+
+        .order-modal-body {
+            font-size: 14px;
+        }
+
+        .detail-pill {
+            background: var(--bg-dark);
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .detail-pill .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .detail-pill .value {
+            font-size: 13px;
+        }
+
+        .code-box {
+            margin-top: 6px;
+            background: #020617;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 12px;
+            max-height: 160px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-split {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .order-modal {
+                max-width: 92%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <p style="margin-top:20px; color:#94a3b8; font-size:16px; font-weight:500;">🔐 Authenticating Admin...</p>
+    </div>
+
+    <div id="toast">
+        <div id="toastIcon">✅</div>
+        <div id="toastMsg">Action Successful</div>
+    </div>
+
+    <!-- ORDER DETAIL MODAL -->
+    <div id="orderDetailOverlay" class="order-modal-backdrop">
+        <div class="order-modal">
+            <div class="order-modal-header">
+                <div class="order-modal-title">Order details</div>
+                <button class="order-modal-close" type="button" onclick="closeOrderDetail()">✕</button>
+            </div>
+            <div id="orderDetailContent" class="order-modal-body">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <div class="brand">
+            <span>⚡ EnchantedShop</span>
+        </div>
+        <div class="nav-item active">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/'">
+            <span>🏠</span>
+            <span>Back to Store</span>
+        </div>
+        
+        <div class="user-mini">
+            <div class="avatar" id="adminAvatar">A</div>
+            <div style="font-size: 13px; flex: 1;">
+                <div id="adminName" style="font-weight:600; color:white;">Loading...</div>
+                <div style="color: var(--text-muted); font-size: 11px;">Admin Access</div>
+            </div>
+            <a href="/logout" class="logout-btn" title="Logout">🚪</a>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <div class="date-display" id="currentDate"></div>
+            </div>
+            <button class="btn btn-outline" style="width: auto; padding: 10px 20px;" onclick="loadData()">
+                <span>⟳</span> Refresh
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card">
+                <div class="card-label">
+                    <span>💰</span>
+                    <span>Total Revenue</span>
+                </div>
+                <div class="card-value" id="statRevenue">€0.00</div>
+                <div class="card-trend trend-up">
+                    <span>↗</span>
+                    <span>Lifetime Earnings</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">
+                    <span>📦</span>
+                    <span>Total Orders</span>
+                </div>
+                <div class="card-value" id="statOrders">0</div>
+                <div class="card-trend">All-time purchases</div>
+            </div>
+            <div class="card">
+                <div class="card-label">
+                    <span>🔑</span>
+                    <span>Stock Items</span>
+                </div>
+                <div class="card-value" id="statStock">0</div>
+                <div class="card-trend">Available keys</div>
+            </div>
+            <div class="card">
+                <div class="card-label">
+                    <span>🟢</span>
+                    <span>Server Status</span>
+                </div>
+                <div class="card-value" style="color:var(--success); font-size: 20px;">● Online</div>
+                <div class="card-trend">API Connected</div>
+            </div>
+        </div>
+
+        <div class="dashboard-split">
+            <div class="card">
+                <div class="panel-header">
+                    <h3>📋 Recent Orders</h3>
+                    <input type="text" id="orderSearch" placeholder="🔍 Search email or ID..." style="width: 240px; padding: 8px 12px;">
+                </div>
+                <div class="table-container">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody">
+                            <tr>
+                                <td colspan="5" style="text-align:center; padding: 40px;">
+                                    <div class="spinner" style="margin: 0 auto;"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="panel-header">
+                    <h3>➕ Quick Add Stock</h3>
+                </div>
+                <div class="input-group">
+                    <label>Product Type</label>
+                    <select id="stockProduct">
+                        <option value="nitro">🎮 Discord Nitro</option>
+                        <option value="spotify">🎵 Spotify Premium</option>
+                        <option value="serverboost">🚀 Server Boosts</option>
+                        <option value="netflix">🎬 Netflix</option>
+                        <option value="disney">✨ Disney+</option>
+                        <option value="hbomax">🎭 HBO Max</option>
+                        <option value="prime">📺 Prime Video</option>
+                        <option value="chatgpt">🤖 ChatGPT Plus</option>
+                        <option value="youtube">▶️ YouTube Premium</option>
+                        <option value="nordvpn">🔒 NordVPN</option>
+                        <option value="crunchyroll">🍙 Crunchyroll</option>
+                        <option value="ipvanish">🛡️ IPVanish</option>
+                        <option value="fivem">🎮 FiveM Key</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Stock Data (One per line)</label>
+                    <textarea id="stockContent" rows="6" placeholder="username:password&#10;license-key-123&#10;token-abc-456"></textarea>
+                </div>
+                <button class="btn" id="addStockBtn">💾 Add to Database</button>
+
+                <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border);">
+                    <h4 style="margin-bottom: 16px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);">📊 Current Stock Levels</h4>
+                    <div id="stockListContainer">
+                        <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                            <div class="spinner" style="margin: 0 auto;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script>
+    // --- CONFIGURATION & STATE ---
+    const API_PREFIX = '/api';
+    let globalOrders = [];
+    let refreshInterval = null;
+
+    // Small helper: safely convert any value to string
+    const toStr = (v) => (v == null ? '' : String(v));
+
+    function escapeHtml(str) {
+        const s = toStr(str);
+        return s.replace(/[&<>"']/g, (ch) => {
+            switch (ch) {
+                case '&': return '&amp;';
+                case '<': return '&lt;';
+                case '>': return '&gt;';
+                case '"': return '&quot;';
+                case "'": return '&#39;';
+                default: return ch;
+            }
+        });
+    }
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const dateEl = document.getElementById('currentDate');
+        dateEl.textContent = new Date().toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        
+        checkAuthAndLoad();
+        
+        // Auto-refresh every 30 seconds
+        refreshInterval = setInterval(() => {
+            loadData(true); // Silent refresh
+        }, 30000);
+
+        // Close modal when clicking backdrop
+        const overlay = document.getElementById('orderDetailOverlay');
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                closeOrderDetail();
+            }
+        });
+    });
+
+    // Clean up interval on page unload
+    window.addEventListener('beforeunload', () => {
+        if (refreshInterval) clearInterval(refreshInterval);
+    });
+
+    // --- AUTH & DATA FETCHING ---
+    async function checkAuthAndLoad() {
+        try {
+            const authRes = await fetch(`${API_PREFIX}/me`);
+            
+            if (!authRes.ok) {
+                throw new Error(`Auth failed: ${authRes.status}`);
+            }
+            
+            const authData = await authRes.json();
+
+            console.log('Auth data:', authData);
+
+            if (!authData.loggedIn) {
+                window.location.href = '/auth/google?returnTo=/staff';
+                return;
+            }
+
+            if (!authData.user.isStaff) {
+                document.body.innerHTML = `
+                    <div style="height:100vh; display:flex; justify-content:center; align-items:center; flex-direction:column; color:white; text-align: center; padding: 20px;">
+                        <div style="font-size: 80px; margin-bottom: 20px;">🚫</div>
+                        <h1 style="font-size: 32px; margin-bottom: 12px;">Access Denied</h1>
+                        <p style="color: var(--text-muted); margin-bottom: 32px;">You don't have permission to view this page.</p>
+                        <a href="/" style="color:#8b5cf6; text-decoration: none; padding: 12px 24px; border: 2px solid #8b5cf6; border-radius: 8px; font-weight: 600;">← Return to Store</a>
+                    </div>`;
+                return;
+            }
+
+            // Update User Profile
+            document.getElementById('adminName').textContent = authData.user.name || "Staff Member";
+            document.getElementById('adminAvatar').textContent = (authData.user.name || "A").charAt(0).toUpperCase();
+
+            // Load Dashboard Data
+            await loadData();
+
+            // Hide Loader
+            document.getElementById('loadingOverlay').style.display = 'none';
+
+        } catch (error) {
+            console.error('Auth error:', error);
+            document.getElementById('loadingOverlay').innerHTML = `
+                <div style="text-align: center; color: var(--text-muted);">
+                    <div style="font-size: 60px; margin-bottom: 20px;">⚠️</div>
+                    <p style="color: var(--danger); font-size: 18px; font-weight: 600; margin-bottom: 12px;">Connection Failed</p>
+                    <p style="font-size: 14px; margin-bottom: 24px;">Unable to connect to the server</p>
+                    <button onclick="location.reload()" style="padding: 12px 24px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                        🔄 Retry Connection
+                    </button>
+                </div>
+            `;
+        }
+    }
+
+    async function loadData(silent = false) {
+        try {
+            const [ordersRes, stockRes] = await Promise.all([
+                fetch(`${API_PREFIX}/orders`),
+                fetch(`${API_PREFIX}/admin/stock`)
+            ]);
+
+            if (!ordersRes.ok || !stockRes.ok) {
+                throw new Error('Failed to fetch data');
+            }
+
+            const ordersData = await ordersRes.json();
+            const stockData = await stockRes.json();
+
+            globalOrders = ordersData.orders || [];
+            
+            renderStats(globalOrders, stockData);
+            renderOrders(globalOrders);
+            renderStockList(stockData);
+            
+            if (!silent) {
+                showToast('✅ Data refreshed successfully');
+            }
+        } catch (e) {
+            console.error("Data load error:", e);
+            showToast('❌ Failed to load data', 'error');
+        }
+    }
+
+    // --- RENDERING ---
+    function renderStats(orders, stock) {
+        // Revenue
+        const paidOrders = orders.filter(o => o.status === 'paid');
+        const revenue = paidOrders.reduce((sum, o) => {
+            const amt = Number(o.amount || 0); // handle string or number
+            return sum + (isNaN(amt) ? 0 : amt);
+        }, 0) / 100;
+        document.getElementById('statRevenue').textContent = `€${revenue.toFixed(2)}`;
+
+        // Orders
+        document.getElementById('statOrders').textContent = orders.length;
+
+        // Stock
+        const totalStock = Object.values(stock).reduce((a, b) => a + b, 0);
+        document.getElementById('statStock').textContent = totalStock;
+    }
+
+    function renderOrders(orders) {
+        const tbody = document.getElementById('ordersBody');
+        const search = document.getElementById('orderSearch').value.toLowerCase();
+        
+        const filtered = orders
+            .filter(o => {
+                const email = toStr(o.email).toLowerCase();
+                const id    = toStr(o.id).toLowerCase();
+                const prod  = toStr(o.productName).toLowerCase();
+                return email.includes(search) || id.includes(search) || prod.includes(search);
+            })
+            .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
+            .slice(0, 20);
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <p>No orders found</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(o => {
+            let statusClass = 'bg-pending';
+            if (o.status === 'paid') statusClass = 'bg-paid';
+            else if (o.status === 'created') statusClass = 'bg-created';
+            
+            const method = toStr(o.method) || 'N/A';
+            const methodClass = method.toLowerCase() === 'paypal' ? 'bg-paypal' : 'bg-stripe';
+
+            const idStr = toStr(o.id);
+            const shortId = idStr ? `${idStr.substring(0, 10)}...` : '—';
+
+            const createdAt = o.createdAt ? new Date(o.createdAt).toLocaleString() : 'Unknown date';
+            const amountCents = Number(o.amount || 0);
+            const amountEuros = isNaN(amountCents) ? 0 : amountCents / 100;
+
+            return `
+                <tr class="order-row" data-order-id="${idStr}">
+                    <td style="font-family:monospace; color:var(--primary); font-weight: 600;">${shortId}</td>
+                    <td>
+                        <div style="font-weight:500;">${toStr(o.email) || 'Guest'}</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top: 2px;">${createdAt}</div>
+                    </td>
+                    <td style="font-weight: 500;">${toStr(o.productName) || 'Unknown'}</td>
+                    <td>
+                        <div style="font-weight:600;">€${amountEuros.toFixed(2)}</div>
+                        <span class="badge ${methodClass}" style="margin-top: 4px; display: inline-block;">${method}</span>
+                    </td>
+                    <td><span class="badge ${statusClass}">${toStr(o.status) || 'unknown'}</span></td>
+                </tr>
+            `;
+        }).join('');
+
+        attachOrderRowHandlers();
+    }
+
+    function renderStockList(stockData) {
+        const container = document.getElementById('stockListContainer');
+        
+        if (!stockData || Object.keys(stockData).length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <p>No stock data available</p>
+                </div>
+            `;
+            return;
+        }
+
+        const entries = Object.entries(stockData).sort((a, b) => {
+            // Sort: zero stock first (red), then low (yellow), then good (green)
+            const priorityA = a[1] === 0 ? 0 : (a[1] < 5 ? 1 : 2);
+            const priorityB = b[1] === 0 ? 0 : (b[1] < 5 ? 1 : 2);
+            return priorityA - priorityB;
+        });
+
+        let html = '';
+        for (const [product, count] of entries) {
+            let colorClass = 'count-good';
+            let icon = '✅';
+            
+            if (count === 0) {
+                colorClass = 'count-zero';
+                icon = '🚫';
+            } else if (count < 5) {
+                colorClass = 'count-low';
+                icon = '⚠️';
+            }
+
+            html += `
+                <div class="stock-item">
+                    <span class="stock-name">${icon} ${product}</span>
+                    <span class="stock-count ${colorClass}">${count}</span>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    // --- ORDER DETAIL MODAL LOGIC ---
+    function attachOrderRowHandlers() {
+        const tbody = document.getElementById('ordersBody');
+        const rows = tbody.querySelectorAll('.order-row');
+        rows.forEach(row => {
+            row.addEventListener('click', () => {
+                const orderId = row.getAttribute('data-order-id');
+                const order = globalOrders.find(o => String(o.id) === String(orderId));
+                if (order) {
+                    openOrderDetail(order);
+                }
+            });
+        });
+    }
+
+    function openOrderDetail(order) {
+        const overlay = document.getElementById('orderDetailOverlay');
+        const content = document.getElementById('orderDetailContent');
+
+        const idStr = toStr(order.id);
+        const email = toStr(order.email) || 'Guest';
+        const productName = toStr(order.productName) || 'Unknown product';
+        const method = toStr(order.method) || 'N/A';
+        const status = toStr(order.status) || 'unknown';
+        const deliveryStatus = toStr(order.deliveryStatus) || 'N/A';
+        const createdAt = order.createdAt ? new Date(order.createdAt).toLocaleString() : 'Unknown date';
+        const amountCents = Number(order.amount || 0);
+        const amountEuros = isNaN(amountCents) ? 0 : amountCents / 100;
+
+        const ip = toStr(order.ipAddress) || 'Unknown IP';
+        const country = toStr(order.country) || 'Unknown';
+        const userAgent = toStr(order.userAgent) || 'Unknown user agent';
+
+        const paypalOrderId = toStr(order.paypalOrderId) || '—';
+        const stripeSessionId = toStr(order.stripeSessionId) || '—';
+
+        const deliveredContentRaw = toStr(order.deliveredContent || '');
+        const hasContent = deliveredContentRaw.trim().length > 0;
+        const deliveredContentEscaped = escapeHtml(deliveredContentRaw);
+
+        const safeEmailForJs = email.replace(/'/g, "\\'");
+        const safeIdForJs = idStr.replace(/'/g, "\\'");
+
+        let html = `
+            <div style="margin-bottom: 16px;">
+                <div style="font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--text-muted); margin-bottom:6px;">Order</div>
+                <div style="font-size:20px; font-weight:600;">${productName}</div>
+                <div style="font-size:13px; color:var(--text-muted);">
+                    ID: <span style="font-family:monospace;">${idStr}</span>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:18px; margin-bottom:16px;">
+                <div>
+                    <div style="font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); margin-bottom:4px;">Customer</div>
+                    <div style="font-size:14px; font-weight:500;">${email}</div>
+                    <button class="btn-chip" onclick="copyToClipboard('${safeEmailForJs}','Email copied')">Copy email</button>
+                </div>
+                <div>
+                    <div style="font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); margin-bottom:4px;">Amount</div>
+                    <div style="font-size:18px; font-weight:600;">€${amountEuros.toFixed(2)}</div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                        ${method.toUpperCase()} • Status: ${status}
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px; margin-bottom:16px;">
+                <div class="detail-pill">
+                    <span class="label">Created at</span>
+                    <span class="value">${createdAt}</span>
+                </div>
+                <div class="detail-pill">
+                    <span class="label">Delivery status</span>
+                    <span class="value">${deliveryStatus}</span>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px; margin-bottom:16px;">
+                <div class="detail-pill">
+                    <span class="label">IP & Country</span>
+                    <span class="value">${ip}</span>
+                    <span class="value" style="font-size:12px; color:var(--text-muted);">Country: ${country}</span>
+                </div>
+                <div class="detail-pill">
+                    <span class="label">Payment IDs</span>
+                    <span class="value" style="font-size:12px;">PayPal: ${paypalOrderId}</span>
+                    <span class="value" style="font-size:12px;">Stripe: ${stripeSessionId}</span>
+                </div>
+            </div>
+
+            <div class="detail-pill" style="margin-bottom: 8px;">
+                <span class="label">Order ID</span>
+                <span class="value" style="font-family:monospace;">${idStr}</span>
+                <button class="btn-chip" style="margin-top:6px;" onclick="copyToClipboard('${safeIdForJs}','Order ID copied')">
+                    Copy order ID
+                </button>
+            </div>
+
+            <div class="detail-pill" style="margin-bottom: 12px;">
+                <span class="label">User agent</span>
+                <span class="value" style="font-size:12px; line-height:1.5;">${escapeHtml(userAgent)}</span>
+            </div>
+        `;
+
+        if (hasContent) {
+            html += `
+                <div class="detail-pill" style="margin-bottom: 8px;">
+                    <span class="label">Delivered content / key</span>
+                    <div class="code-box" id="deliveredContentBox">${deliveredContentEscaped}</div>
+                    <button class="btn-chip" id="copyDeliveredBtn">Copy delivered content</button>
+                </div>
+            `;
+        }
+
+        html += `
+            <div style="margin-top:12px; font-size:11px; color:var(--text-muted);">
+                Tip: Match this order with Discord logs and your payment provider using the IDs above.
+            </div>
+        `;
+
+        content.innerHTML = html;
+
+        // Attach JS handler for copying the full key (no inline to avoid quote issues)
+        if (hasContent) {
+            const copyBtn = document.getElementById('copyDeliveredBtn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    copyToClipboard(deliveredContentRaw, 'Delivered content copied');
+                });
+            }
+        }
+
+        overlay.classList.add('show');
+    }
+
+    function closeOrderDetail() {
+        const overlay = document.getElementById('orderDetailOverlay');
+        overlay.classList.remove('show');
+    }
+
+    // Copy helper
+    function copyToClipboard(text, toastMessage = 'Copied to clipboard') {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`📋 ${toastMessage}`);
+            }).catch(err => {
+                console.error('Clipboard error:', err);
+                showToast('⚠️ Could not copy to clipboard', 'error');
+            });
+        } else {
+            // fallback
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(`📋 ${toastMessage}`);
+            } catch(e) {
+                console.error('Clipboard fallback error:', e);
+                showToast('⚠️ Could not copy to clipboard', 'error');
+            } finally {
+                document.body.removeChild(ta);
+            }
+        }
+    }
+
+    // --- INTERACTIONS ---
+    document.getElementById('orderSearch').addEventListener('input', () => renderOrders(globalOrders));
+
+    document.getElementById('addStockBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('addStockBtn');
+        const product = document.getElementById('stockProduct').value;
+        const content = document.getElementById('stockContent').value;
+
+        if (!content.trim()) {
+            showToast('⚠️ Please enter stock data', 'error');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '⏳ Saving...';
+
+        try {
+            const res = await fetch(`${API_PREFIX}/admin/stock`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId: product, content: content })
+            });
+            
+            const data = await res.json();
+
+            if (res.ok) {
+                const lines = content.split('\n').filter(l => l.trim()).length;
+                showToast(`✅ Added ${lines} items to ${product}`);
+                document.getElementById('stockContent').value = '';
+                
+                // Reload stock data
+                setTimeout(async () => {
+                    await loadData(true);
+                    btn.disabled = false;
+                    btn.innerHTML = '💾 Add to Database';
+                }, 1500);
+
+            } else {
+                showToast(`❌ ${data.error || 'Server error'}`, 'error');
+                btn.disabled = false;
+                btn.innerHTML = '💾 Add to Database';
+            }
+        } catch (e) {
+            console.error('Add stock error:', e);
+            showToast('❌ Connection failed', 'error');
+            btn.disabled = false;
+            btn.innerHTML = '💾 Add to Database';
+        }
+    });
+
+    // Toast Logic
+    function showToast(msg, type = 'success') {
+        const toast = document.getElementById('toast');
+        const icon = document.getElementById('toastIcon');
+        const msgEl = document.getElementById('toastMsg');
+        
+        msgEl.textContent = msg;
+        
+        if (type === 'error') {
+            icon.textContent = '❌';
+            toast.style.borderColor = 'var(--danger)';
+            toast.style.background = 'rgba(239, 68, 68, 0.1)';
+        } else {
+            icon.textContent = '✅';
+            toast.style.borderColor = 'var(--success)';
+            toast.style.background = 'var(--bg-panel)';
+        }
+        
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+</script>
+</body>
+</html>

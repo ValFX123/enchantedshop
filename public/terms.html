@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EnchantedShop – Terms of Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ================= RESET ================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ================= ROOT ================= */
+    :root{
+      --bg:#05020c;
+      --card:#0b0719;
+      --border:#1f2933;
+      --accent:#a855f7;
+      --accent2:#22d3ee;
+      --soft:#9ca3af;
+      --text:#f9fafb;
+      --pill:999px;
+      --radius:18px;
+    }
+
+    /* ================= BODY ================= */
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* ================= PAGE ================= */
+    .page{
+      width:100%;
+      max-width:1440px;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* Snow overlay (used by shop.js) */
+    .snow {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .snow span {
+      position: absolute;
+      top: -10px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      animation: fall linear infinite;
+      opacity: 0.9;
+      filter: blur(0.5px);
+    }
+    @keyframes fall {
+      to { transform: translate3d(0, 110vh, 0); opacity: 0; }
+    }
+
+    /* =========================
+       HOLIDAY LIGHTS BAR (CSS)
+       ========================= */
+    .holiday-lights {
+      width: 100%;
+      height: 60px;
+      background: linear-gradient(#b91c1c 0, #7f1d1d 18px, #120414 18px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-evenly;
+      padding-top: 18px;
+      border-bottom: 1px solid rgba(148,163,184,.25);
+      box-shadow: inset 0 -6px 14px rgba(0,0,0,.75);
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .holiday-lights::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 20px;
+      height: 2px;
+      background: radial-gradient(circle at 0 50%, #1f2937 0, transparent 60%),
+                  radial-gradient(circle at 25% 50%, #111827 0, transparent 60%),
+                  radial-gradient(circle at 50% 50%, #111827 0, transparent 60%),
+                  radial-gradient(circle at 75% 50%, #111827 0, transparent 60%),
+                  radial-gradient(circle at 100% 50%, #1f2937 0, transparent 60%);
+      opacity: .9;
+    }
+
+    .holiday-lights span {
+      position: relative;
+      width: 14px;
+      height: 20px;
+      border-radius: 50% 50% 55% 55%;
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor, 0 0 24px rgba(255,255,255,.15);
+      transform-origin: top center;
+      animation:
+        swing 2.4s ease-in-out infinite,
+        glow 2.2s ease-in-out infinite;
+    }
+
+    .holiday-lights span::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 6px;
+      border-radius: 3px;
+      background: #020617;
+      box-shadow: 0 2px 3px rgba(0,0,0,.7);
+    }
+
+    .holiday-lights span::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 4px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.65);
+      opacity: .8;
+    }
+
+    .holiday-lights span:nth-child(1),
+    .holiday-lights span:nth-child(6),
+    .holiday-lights span:nth-child(11),
+    .holiday-lights span:nth-child(16) { color: #ff4d6a; }
+    .holiday-lights span:nth-child(2),
+    .holiday-lights span:nth-child(7),
+    .holiday-lights span:nth-child(12),
+    .holiday-lights span:nth-child(17) { color: #ffe45e; }
+    .holiday-lights span:nth-child(3),
+    .holiday-lights span:nth-child(8),
+    .holiday-lights span:nth-child(13),
+    .holiday-lights span:nth-child(18) { color: #7bf59c; }
+    .holiday-lights span:nth-child(4),
+    .holiday-lights span:nth-child(9),
+    .holiday-lights span:nth-child(14) { color: #66c7ff; }
+    .holiday-lights span:nth-child(5),
+    .holiday-lights span:nth-child(10),
+    .holiday-lights span:nth-child(15) { color: #f9a8ff; }
+
+    .holiday-lights span:nth-child(5n + 1) { animation-delay: 0s; }
+    .holiday-lights span:nth-child(5n + 2) { animation-delay: .25s; }
+    .holiday-lights span:nth-child(5n + 3) { animation-delay: .5s; }
+    .holiday-lights span:nth-child(5n + 4) { animation-delay: .75s; }
+    .holiday-lights span:nth-child(5n + 5) { animation-delay: 1s; }
+
+    @keyframes swing {
+      0%, 100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(4deg); }
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: .5; box-shadow: 0 0 10px currentColor, 0 0 18px rgba(255,255,255,.18); }
+      50%      { opacity: 1; box-shadow: 0 0 18px currentColor, 0 0 32px rgba(255,255,255,.3); }
+    }
+
+    /* ================= TOP STRIP ================= */
+    .top-strip{
+      background:#0b0218;
+      border-bottom:1px solid #222;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      text-align:center;
+      padding:7px;
+      opacity:.9;
+      z-index:3;
+    }
+
+    /* ================= HEADER ================= */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 28px;
+      border-bottom:1px solid #1e293b;
+      z-index:3;
+      position:relative;
+    }
+
+    .logo-wrap{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .logo-orb{
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      overflow:hidden;
+      border:2px solid var(--accent);
+      background:#020617;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .logo-orb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .logo-text-main{
+      font-family:"Segoe Script","Brush Script MT",system-ui;
+      font-size:20px;
+    }
+
+    .logo-sub{
+      font-size:10px;
+      color:var(--soft);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    /* ================= NAV ================= */
+    nav{
+      display:flex;
+      gap:18px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+    }
+
+    nav a{
+      color:var(--soft);
+      text-decoration:none;
+      position:relative;
+      padding-bottom:3px;
+    }
+
+    nav a.active,nav a:hover{color:white}
+
+    nav a::after{
+      content:"";
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      height:2px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      transform:scaleX(0);
+      transition:.2s;
+    }
+
+    nav a.active::after{transform:scaleX(1)}
+
+    /* ================= ACCOUNT ================= */
+    .account-pill{
+      background:#0b0218;
+      border:1px solid #1f2933;
+      border-radius:var(--pill);
+      padding:8px 14px;
+      font-size:11px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .account-main{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .avatar{
+      width:24px;
+      height:24px;
+      border-radius:50%;
+      background:#a855f7;
+      color:#020617;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:12px;
+      overflow:hidden;
+      background-size:cover;
+      background-position:center;
+    }
+
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .account-status-lines{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .account-actions{
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+      align-items:flex-end;
+    }
+
+    .account-actions a{
+      color:#c4b5fd;
+      font-size:11px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+    }
+
+    .provider-icon{
+      width:14px;
+      height:14px;
+      border-radius:999px;
+      background:#020617;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .provider-icon img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+    .login-with-provider{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+    }
+
+    /* ================= HERO ================= */
+    .hero{
+      padding:40px 28px 20px;
+      text-align:center;
+    }
+
+    .hero-title{
+      font-size:34px;
+      font-weight:800;
+    }
+
+    .hero-title span{
+      background:linear-gradient(120deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .hero-sub{
+      margin-top:4px;
+      color:var(--soft);
+      font-size:13px;
+    }
+
+    .hero-stats{
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .hero-stat{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:7px 12px;
+      border-radius:var(--pill);
+      font-size:11px;
+      color:var(--soft);
+    }
+
+    /* ================= CONTENT ================= */
+    .main{
+      padding:24px 28px 32px;
+      flex:1;
+      position:relative;
+      z-index:2;
+    }
+
+    /* ================= TOS CARD ================= */
+    .tos-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px 20px 20px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .tos-section {
+      padding: 10px 0 8px;
+      border-top: 1px solid var(--border);
+    }
+    .tos-section:first-of-type { border-top: none; }
+
+    .tos-section-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #e9d5ff;
+    }
+
+    .tos-items {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .tos-items li {
+      padding-left: 20px;
+      position: relative;
+      color: var(--soft);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .tos-items li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      top: 0;
+      color: var(--accent);
+    }
+
+    .tos-caption {
+      font-size: 11px;
+      color: var(--soft);
+      margin-bottom: 4px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer{
+      border-top:1px solid #1e293b;
+      padding:14px 26px;
+      font-size:11px;
+      color:var(--soft);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:2;
+    }
+
+    footer a{
+      color:#c4b5fd;
+      text-decoration:none;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media(max-width:960px){
+      header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+      }
+      nav{flex-wrap:wrap;}
+      .account-pill{align-self:stretch;}
+      .account-actions{align-items:flex-start;}
+    }
+
+    @media(max-width:720px){
+      .hero{padding-inline:18px;}
+      .main{padding-inline:18px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Snow layer for shop.js -->
+  <div class="snow" id="snowLayer"></div>
+
+  <div class="page">
+    
+    <!-- Holiday lights bar (CSS ONLY) -->
+    <div class="holiday-lights">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="top-strip">
+      TERMS OF SERVICE • DIGITAL PRODUCTS • ENCHANTEDSHOP
+    </div>
+
+    <header>
+      <div class="logo-wrap">
+        <div class="logo-orb">
+          <img src="/assets/icons/enchanted-logo.png" alt="EnchantedShop logo" />
+        </div>
+        <div>
+          <div class="logo-text-main">EnchantedShop</div>
+          <div class="logo-sub">HOLIDAY 2025 DROP</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="/index.html">Shop</a>
+        <a href="/reviews.html">Reviews</a>
+        <a href="/contact.html">Support</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+
+      <div class="account-pill">
+        <div class="account-main">
+          <div class="avatar" id="accountAvatar">
+            <span class="avatar-initial">E</span>
+          </div>
+          <div id="accountStatus" class="account-status-lines">
+            Checking…
+          </div>
+        </div>
+        <div class="account-actions"></div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-title">
+        Terms of <span>Service</span>
+      </h1>
+      <p class="hero-sub">
+        Purchasing or using our products means you accept the conditions below.
+        Please read them carefully before you buy.
+      </p>
+
+      <div class="hero-stats">
+        <div class="hero-stat">🚫 No refunds (digital goods)</div>
+        <div class="hero-stat">🛡 Product-based warranty</div>
+        <div class="hero-stat">📷 Proof needed for replacements</div>
+      </div>
+    </section>
+
+    <main class="main">
+      <article class="tos-card">
+        <div class="tos-section">
+          <div class="tos-section-title">1) Refunds</div>
+          <ul class="tos-items">
+            <li>All sales are final unless we clearly state otherwise.</li>
+            <li>Because products are digital, we cannot "take them back" once delivered.</li>
+            <li>In most cases we offer fixes or replacements instead of refunds.</li>
+          </ul>
+        </div>
+
+        <div class="tos-section">
+          <div class="tos-section-title">2) Warranty</div>
+          <div class="tos-caption">Warranty durations depend on the product you buy.</div>
+          <ul class="tos-items">
+            <li>Spotify-style premium accounts: for example 1 week warranty unless stated differently.</li>
+            <li>FA / streaming / AI service accounts (e.g. ChatGPT, YouTube tools): custom warranty window per product.</li>
+            <li>Nitro or similar token-based items: short warranty (for example 1 hour) to activate them correctly.</li>
+          </ul>
+        </div>
+
+        <div class="tos-section">
+          <div class="tos-section-title">3) Verification for replacements</div>
+          <ul class="tos-items">
+            <li>To replace an invalid code or account we may ask for proof (for example a short screen recording).</li>
+            <li>If your PayPal is limited, blocked or flagged after the purchase, we can't refund or replace.</li>
+            <li>If the supplier we use scams us or disables stock, we can't process refunds beyond what they allow.</li>
+          </ul>
+        </div>
+
+        <div class="tos-section">
+          <div class="tos-section-title">4) Usage &amp; Conduct</div>
+          <ul class="tos-items">
+            <li>No warranty if there is a wave revoke or mass ban by the original platform.</li>
+            <li>If you change logins, e-mails or security data of a delivered FA account, warranty usually ends.</li>
+            <li>If you share, resell or leak our products, we may remove your access without refund.</li>
+            <li>If your own payment account or Discord gets banned for unrelated reasons, we are not responsible.</li>
+            <li>Buying from EnchantedShop means you accept all of these terms.</li>
+          </ul>
+        </div>
+
+        <div class="tos-section">
+          <div class="tos-section-title">5) Limitations</div>
+          <ul class="tos-items">
+            <li>All products are for educational and portfolio purposes only.</li>
+            <li>We are not responsible for how you use any service or account in real-world scenarios.</li>
+            <li>You are fully responsible for following the terms of Discord, Spotify, Netflix, and all other platforms.</li>
+          </ul>
+        </div>
+
+        <div class="tos-section">
+          <div class="tos-section-title">6) Changes to these terms</div>
+          <ul class="tos-items">
+            <li>We may update these terms at any moment.</li>
+            <li>Continuing to buy or use the store means you accept the latest version.</li>
+          </ul>
+        </div>
+
+        <div class="tos-section">
+          <div class="tos-section-title">7) Liability</div>
+          <ul class="tos-items">
+            <li>If you are the rightful owner of any brand / service we reference and want it removed, contact us and we will comply.</li>
+            <li>EnchantedShop is a demo / portfolio project; nothing here is meant as an official partnership with any platform.</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div>EnchantedShop • Demo store</div>
+      <div>
+        <a href="/terms.html">Terms</a> •
+        <a href="/reviews.html">Reviews</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Shared header/account/snow + Discord connect logic -->
+  <script src="/shop.js" defer></script>
+
+  <!-- No extra page-specific JS needed -->
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment cancelled – EnchantedShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-dark: #020617;
+      --bg-top: #120621;
+      --accent-1: #f97316;
+      --accent-2: #fb7185;
+      --accent-3: #ef4444;
+      --text-main: #f9fafb;
+      --text-soft: #e5e7eb;
+      --text-muted: #9ca3af;
+      --radius-lg: 22px;
+      --radius-full: 999px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #7f1d1d 0, transparent 48%),
+        radial-gradient(circle at 100% 0%, #fb7185 0, transparent 50%),
+        radial-gradient(circle at 50% 100%, #111827 0, var(--bg-dark) 60%) fixed,
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-dark) 100%) fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow: hidden;
+    }
+
+    /* soft background orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(22px);
+      opacity: 0.6;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 260px; height: 260px;
+      top: -80px; left: -40px;
+      background: radial-gradient(circle, rgba(248, 113, 113, 0.9), transparent 65%);
+      animation: floatOrb 18s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 220px; height: 220px;
+      bottom: -100px; right: -60px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.9), transparent 60%);
+      animation: floatOrb 22s ease-in-out infinite reverse;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 16px, 0); }
+    }
+
+    .shell {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      z-index: 1;
+    }
+
+    .top-pill {
+      margin: 0 auto 10px;
+      max-width: 360px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      text-align: center;
+      background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.15), transparent 60%),
+                  rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .card {
+      width: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(248, 250, 252, 0.12), transparent 65%),
+        radial-gradient(circle at bottom right, rgba(127, 29, 29, 0.75), transparent 60%),
+        rgba(15, 23, 42, 0.97);
+      border-radius: 26px;
+      padding: 26px 22px 20px;
+      border: 1px solid rgba(248, 113, 113, 0.8);
+      box-shadow:
+        0 26px 60px rgba(127, 29, 29, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .logo-orb {
+      width: 26px; height: 26px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 20%, #ffffff 0, #fecaca 25%, #fb7185 60%, #7f1d1d 100%);
+      box-shadow:
+        0 0 0 2px rgba(24, 16, 40, 0.9),
+        0 0 16px rgba(248, 113, 113, 0.9);
+    }
+    .logo-text-main {
+      font-family: "Segoe Script", "Brush Script MT", system-ui;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+    }
+
+    .emoji {
+      font-size: 46px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .info-strip {
+      margin: 8px auto 4px;
+      max-width: 420px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .info-strip span strong {
+      color: #fecaca;
+      font-weight: 600;
+    }
+
+    .button-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    a.btn,
+    a.btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        opacity 0.16s ease,
+        filter 0.16s ease;
+    }
+
+    a.btn {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #111827;
+      box-shadow: 0 20px 40px rgba(248, 113, 113, 0.9);
+    }
+    a.btn:hover {
+      transform: translateY(-1px) scale(1.01);
+      filter: brightness(1.04);
+      box-shadow: 0 24px 50px rgba(248, 113, 113, 1);
+    }
+    a.btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 12px 30px rgba(127, 29, 29, 0.9);
+    }
+
+    a.btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+      font-size: 13px;
+    }
+    a.btn-secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.95);
+      opacity: 1;
+    }
+
+    .small-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .small-note a {
+      color: #fecaca;
+      text-decoration: none;
+    }
+    .small-note a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="shell">
+    <div class="top-pill">PAYMENT STATUS • CANCELLED</div>
+
+    <main class="card">
+      <div class="logo-row">
+        <div class="logo-orb"></div>
+        <div>
+          <div class="logo-text-main">EnchantedShop</div>
+          <div style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase;">
+            Holiday 2025 Drop
+          </div>
+        </div>
+      </div>
+
+      <div class="emoji">⚠️</div>
+      <h1>Payment cancelled</h1>
+      <p class="lead">Your checkout was closed before finishing, so no money has been charged.</p>
+      <p class="hint">You can safely reopen the shop and try again whenever you’re ready.</p>
+
+      <div class="info-strip">
+        <span>💳 <strong>No payment captured</strong> for this attempt.</span>
+        <span>🧾 Your previous successful orders stay visible in the staff dashboard.</span>
+      </div>
+
+      <div class="button-row">
+        <a href="/" class="btn">← Back to shop</a>
+        <a href="/contact.html" class="btn-secondary">Need help? Contact support</a>
+      </div>
+
+      <div class="small-note">
+        If you cancelled by mistake and still see a pending charge, your bank usually releases it automatically.
+        For questions, open a ticket via <a href="/contact.html">Support</a>.
+      </div>
+    </main>
+  </div>
+</body>
+</html>

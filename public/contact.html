@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EnchantedShop – Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --bg:#05020c;
+  --card:#0b0719;
+  --border:#1f2933;
+  --accent:#a855f7;
+  --accent2:#22d3ee;
+  --soft:#9ca3af;
+  --text:#f9fafb;
+  --pill:999px;
+  --radius:18px;
+}
+
+/* BODY & PAGE */
+body{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+}
+.page{
+  width:100%;
+  max-width:1440px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* =========================
+   HOLIDAY LIGHTS BAR (CSS)
+   ========================= */
+.holiday-lights {
+  width: 100%;
+  height: 60px;
+  /* red top bar + dark area under the wire */
+  background: linear-gradient(#b91c1c 0, #7f1d1d 18px, #120414 18px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  padding-top: 18px;         /* space for the wire */
+  border-bottom: 1px solid rgba(148,163,184,.25);
+  box-shadow: inset 0 -6px 14px rgba(0,0,0,.75);
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+}
+
+/* Wire */
+.holiday-lights::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 20px;
+  height: 2px;
+  background: radial-gradient(circle at 0 50%, #1f2937 0, transparent 60%),
+              radial-gradient(circle at 25% 50%, #111827 0, transparent 60%),
+              radial-gradient(circle at 50% 50%, #111827 0, transparent 60%),
+              radial-gradient(circle at 75% 50%, #111827 0, transparent 60%),
+              radial-gradient(circle at 100% 50%, #1f2937 0, transparent 60%);
+  opacity: .9;
+}
+
+/* Each light */
+.holiday-lights span {
+  position: relative;
+  width: 14px;
+  height: 20px;
+  border-radius: 50% 50% 55% 55%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor, 0 0 24px rgba(255,255,255,.15);
+  transform-origin: top center;
+  animation:
+    swing 2.4s ease-in-out infinite,
+    glow 2.2s ease-in-out infinite;
+}
+
+/* Little socket on top of each bulb */
+.holiday-lights span::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 6px;
+  border-radius: 3px;
+  background: #020617;
+  box-shadow: 0 2px 3px rgba(0,0,0,.7);
+}
+
+/* Small shine spot */
+.holiday-lights span::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 4px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.65);
+  opacity: .8;
+}
+
+/* Light colors */
+.holiday-lights span:nth-child(1),
+.holiday-lights span:nth-child(6),
+.holiday-lights span:nth-child(11),
+.holiday-lights span:nth-child(16) { color: #ff4d6a; }   /* red */
+
+.holiday-lights span:nth-child(2),
+.holiday-lights span:nth-child(7),
+.holiday-lights span:nth-child(12),
+.holiday-lights span:nth-child(17) { color: #ffe45e; }   /* yellow */
+
+.holiday-lights span:nth-child(3),
+.holiday-lights span:nth-child(8),
+.holiday-lights span:nth-child(13),
+.holiday-lights span:nth-child(18) { color: #7bf59c; }   /* green */
+
+.holiday-lights span:nth-child(4),
+.holiday-lights span:nth-child(9),
+.holiday-lights span:nth-child(14) { color: #66c7ff; }   /* blue */
+
+.holiday-lights span:nth-child(5),
+.holiday-lights span:nth-child(10),
+.holiday-lights span:nth-child(15) { color: #f9a8ff; }   /* pink */
+
+/* Staggered timing to look random */
+.holiday-lights span:nth-child(5n + 1) { animation-delay: 0s; }
+.holiday-lights span:nth-child(5n + 2) { animation-delay: .25s; }
+.holiday-lights span:nth-child(5n + 3) { animation-delay: .5s; }
+.holiday-lights span:nth-child(5n + 4) { animation-delay: .75s; }
+.holiday-lights span:nth-child(5n + 5) { animation-delay: 1s; }
+
+/* Subtle swing + glow */
+@keyframes swing {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+@keyframes glow {
+  0%, 100% { opacity: .5; box-shadow: 0 0 10px currentColor, 0 0 18px rgba(255,255,255,.18); }
+  50%      { opacity: 1; box-shadow: 0 0 18px currentColor, 0 0 32px rgba(255,255,255,.3); }
+}
+
+/* TOP STRIP */
+.top-strip{
+  background:#0b0218;
+  border-bottom:1px solid #222;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  text-align:center;
+  padding:7px;
+  opacity:.9;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  border-bottom:1px solid #1e293b;
+}
+.logo-wrap{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.logo-orb{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--accent);
+}
+.logo-orb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.logo-text-main{
+  font-family:"Segoe Script","Brush Script MT",system-ui;
+  font-size:20px;
+}
+.logo-sub{
+  font-size:10px;
+  color:var(--soft);
+  letter-spacing:.14em;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  gap:18px;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+}
+nav a{
+  color:var(--soft);
+  text-decoration:none;
+  position:relative;
+  padding-bottom:3px;
+}
+nav a.active,
+nav a:hover{ color:#fff; }
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);
+  transition:.2s;
+}
+nav a.active::after{ transform:scaleX(1); }
+
+/* ACCOUNT PILL (matches reviews/shop) */
+.account-pill{
+  background:#0b0218;
+  border:1px solid #1f2933;
+  border-radius:var(--pill);
+  padding:8px 14px;
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.avatar{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#a855f7;
+  color:#020617;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:12px;
+  background-size:cover;
+  background-position:center;
+}
+.account-status-lines{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.account-actions{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  align-items:flex-end;
+  margin-left:4px;
+}
+.account-actions a{
+  color:#c4b5fd;
+  font-size:11px;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+
+/* provider icons (size fix) */
+.provider-icon{
+  width:14px;
+  height:14px;
+  border-radius:999px;
+  background:#020617;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.provider-icon img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* HERO */
+.hero{
+  padding:40px 28px 20px;
+  text-align:center;
+}
+.hero-title{
+  font-size:34px;
+  font-weight:800;
+}
+.hero-title span{
+  background:linear-gradient(120deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero-sub{
+  margin-top:4px;
+  color:var(--soft);
+  font-size:13px;
+}
+
+/* HERO STATS */
+.hero-stats{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.hero-stat{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:7px 12px;
+  border-radius:var(--pill);
+  font-size:11px;
+}
+
+/* MAIN CONTENT */
+.main{
+  padding:24px 28px;
+  flex:1;
+}
+
+/* CONTACT CARDS */
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px;
+}
+.contact-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  transition:.2s;
+}
+.contact-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+}
+.contact-title{
+  font-weight:600;
+}
+.contact-meta{
+  font-size:12px;
+  color:var(--soft);
+}
+.contact-card a{
+  display:inline-block;
+  margin-top:6px;
+  color:#c4b5fd;
+  text-decoration:none;
+  font-size:12px;
+}
+
+/* FAQ */
+.faq{ margin-top:30px; }
+.faq-item{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.faq-q{ font-weight:600; }
+.faq-a{
+  font-size:12px;
+  color:var(--soft);
+  margin-top:4px;
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid #1e293b;
+  padding:14px 26px;
+  font-size:11px;
+  color:var(--soft);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+footer a{
+  color:#c4b5fd;
+  text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+  nav{ flex-wrap:wrap; }
+  .account-pill{ align-self:stretch; }
+  .account-actions{ align-items:flex-start; }
+}
+@media(max-width:720px){
+  .hero{ padding-inline:18px; }
+  .main{ padding-inline:18px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+ 
+  <!-- Holiday lights bar (CSS ONLY) -->
+  <div class="holiday-lights">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+
+  <div class="top-strip">
+    PREMIUM DIGITAL PRODUCTS • INSTANT DELIVERY • ENCHANTEDSHOP
+  </div>
+
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-orb">
+        <img src="/assets/icons/enchanted-logo.png" alt="EnchantedShop logo" />
+      </div>
+      <div>
+        <div class="logo-text-main">EnchantedShop</div>
+        <div class="logo-sub">HOLIDAY 2025 DROP</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="/">Shop</a>
+      <a href="/reviews.html">Reviews</a>
+      <a href="/contact.html" class="active">Support</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+
+    <div class="account-pill">
+      <div class="avatar" id="accountAvatar">E</div>
+      <div class="account-status-lines" id="accountStatus">
+        Checking…
+      </div>
+      <div class="account-actions"></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title">
+      Get help from <span>Enchanted</span>
+    </h1>
+    <p class="hero-sub">
+      Issues with payment, product access or setup? We got you covered.
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">⏱ Reply within 24h</div>
+      <div class="hero-stat">🧾 Use payment email</div>
+      <div class="hero-stat">💬 Discord or Live Chat</div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <div class="contact-title">Email Support</div>
+        <div class="contact-meta">Orders &amp; payment help</div>
+        <a href="mailto:support@enchantedshop.example">support@enchantedshop.example</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-title">Live Chat</div>
+        <div class="contact-meta">Fast help during active hours</div>
+        <a href="#" id="startLiveChat">Start Live Chat</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-title">Discord Community</div>
+        <div class="contact-meta">Support + updates</div>
+        <a href="https://discord.gg/enchanted" target="_blank" rel="noopener noreferrer">
+          discord.gg/enchanted
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-title">Social Media</div>
+        <div class="contact-meta">Drops &amp; announcements</div>
+        <a href="#">@EnchantedShop</a>
+      </div>
+
+    </div>
+
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q">How fast do you respond?</div>
+        <div class="faq-a">Usually within 24 hours on weekdays.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I receive my products?</div>
+        <div class="faq-a">By email after payment or instantly via site.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Refunds?</div>
+        <div class="faq-a">Digital goods are final. If something breaks, we fix it.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>EnchantedShop • Demo store</div>
+    <div>
+      <a href="/terms.html">Terms</a> • 
+      <a href="/reviews.html">Reviews</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Shared JS (account bar, etc.) -->
+<script src="/shop.js"></script>
+
+<!-- Live Chat: open widget when "Start Live Chat" is clicked -->
+<script>
+  function openLiveChatWidget() {
+    if (window.Tawk_API && typeof window.Tawk_API.toggle === "function") {
+      window.Tawk_API.toggle();
+    } else {
+      alert("Live chat is currently offline. Please contact us via email or Discord.");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const liveChatLink = document.getElementById("startLiveChat");
+    if (liveChatLink) {
+      liveChatLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        openLiveChatWidget();
+      });
+    }
+  });
+</script>
+
+<!-- Tawk.to FREE live chat widget -->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+  var s1=document.createElement("script"), s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/692dbe943f4da0197f147dad/1jbdb0t47';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+
+</body>
+</html>
